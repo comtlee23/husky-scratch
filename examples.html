@@ -9,66 +9,70 @@
 <body data-page="examples">
 <div id="site-header"></div>
 <main>
-    <h1>예제 프로젝트</h1>
-    <p class="lead"><b>열기</b>를 누르면 편집기에서 바로 열려요. 각 예제의 코드 영역에 있는 노란 메모에
-        준비할 것과 도전 과제가 적혀 있어요. 기기가 없으면 🎮 가상 모드로 실행해 보세요.</p>
-
-    <div class="grid">
-        <div class="card"><span class="tag">시작</span><h3>0. 시작 프로젝트</h3>
-            <p>보이는 ID를 로봇이 말해 주는 가장 간단한 프로젝트예요. 연결 확인용이나 새 작품의 출발점으로 쓰세요.</p>
-            <p><b>쓰는 블록</b>: 무언가 인식되었는가?, 인식된 ID</p>
-            <div class="actions"><a class="btn small" data-example="ex00-start.sb3">열기</a>
-                <a class="btn small ghost" data-example="ex00-start.sb3" data-mode="download">내려받기</a></div></div>
-
-        <div class="card"><span class="tag">얼굴 인식</span><span class="tag">1차시</span><h3>1. 나를 알아보는 로봇</h3>
-            <p>ID1, ID2 친구에게는 이름을 불러 인사하고, 학습하지 않은 얼굴에는 “누구세요?”라고 물어요.</p>
-            <p><b>배울 것</b>: 조건문, ID 0(미학습)의 의미<br><b>생각할 것</b>: 얼굴 데이터는 누구의 것일까?</p>
-            <div class="actions"><a class="btn small" data-example="ex01-face-robot.sb3">열기</a>
-                <a class="btn small ghost" data-example="ex01-face-robot.sb3" data-mode="download">내려받기</a></div></div>
-
-        <div class="card"><span class="tag">색 인식</span><h3>2. 따라다니는 반딧불</h3>
-            <p>색깔 카드를 움직이면 반딧불이 따라오고, 카메라에 가까이 대면 커져요.</p>
-            <p><b>배울 것</b>: 좌표 변환, 너비 값과 거리의 관계</p>
-            <div class="actions"><a class="btn small" data-example="ex02-firefly.sb3">열기</a>
-                <a class="btn small ghost" data-example="ex02-firefly.sb3" data-mode="download">내려받기</a></div></div>
-
-        <div class="card"><span class="tag">색 인식</span><span class="tag">게임</span><h3>3. 사과 받기 게임</h3>
-            <p>색깔 카드로 바구니를 좌우로 움직여 떨어지는 사과를 받아요.</p>
-            <p><b>배울 것</b>: 변수(점수), 닿았는가? 블록, 반복</p>
-            <div class="actions"><a class="btn small" data-example="ex03-apple-game.sb3">열기</a>
-                <a class="btn small ghost" data-example="ex03-apple-game.sb3" data-mode="download">내려받기</a></div></div>
-
-        <div class="card"><span class="tag">물체 분류</span><h3>4. AI 가위바위보</h3>
-            <p>가위·바위·보 손 모양을 학습시키고 컴퓨터와 대결해요. 이긴 횟수가 기록돼요.</p>
-            <p><b>배울 것</b>: 리스트, 나머지 연산으로 승패 판정<br><b>실험</b>: 학습 데이터가 정확도에 주는 영향</p>
-            <div class="actions"><a class="btn small" data-example="ex04-rps.sb3">열기</a>
-                <a class="btn small ghost" data-example="ex04-rps.sb3" data-mode="download">내려받기</a></div></div>
-
-        <div class="card"><span class="tag">물체 분류</span><span class="tag">생활 문제</span><h3>5. 분리수거 도우미</h3>
-            <p>캔·페트병·종이를 보여 주면 화살표가 알맞은 수거함을 가리켜요.</p>
-            <p><b>배울 것</b>: “나타났을 때” 이벤트 블록<br><b>생각할 것</b>: AI가 헷갈리는 물건은 왜 헷갈릴까?</p>
-            <div class="actions"><a class="btn small" data-example="ex05-recycle.sb3">열기</a>
-                <a class="btn small ghost" data-example="ex05-recycle.sb3" data-mode="download">내려받기</a></div></div>
-
-        <div class="card"><span class="tag">바코드 (프로)</span><span class="tag">미래사회</span><h3>6. 무인 계산대</h3>
-            <p>과자 바코드를 찍으면 장바구니 리스트에 담고 합계를 계산해요.</p>
-            <p><b>배울 것</b>: 리스트 2개 연결(상품·가격), 기다리기 블록<br><b>토론</b>: 무인화와 일자리</p>
-            <div class="actions"><a class="btn small" data-example="ex06-checkout.sb3">열기</a>
-                <a class="btn small ghost" data-example="ex06-checkout.sb3" data-mode="download">내려받기</a></div></div>
+    <div class="page-head">
+        <p class="eyebrow">예제</p>
+        <h1>열어서 바로 해 봐요</h1>
+        <p class="lead"><b>열기</b>를 누르면 편집기에서 열려요. 코드 옆 노란 메모에 준비할 것과 도전 과제가 있어요.</p>
     </div>
 
-    <h2>예제별 학습시키기 표</h2>
-    <table>
-        <tr><th>예제</th><th>허스키렌즈 기능</th><th>학습시킬 것</th></tr>
-        <tr><td>1. 나를 알아보는 로봇</td><td>얼굴 인식</td><td>ID1: 내 얼굴, ID2: 짝 얼굴</td></tr>
-        <tr><td>2. 따라다니는 반딧불</td><td>색 인식</td><td>ID1: 색깔 카드 한 장</td></tr>
-        <tr><td>3. 사과 받기 게임</td><td>색 인식</td><td>ID1: 색깔 카드 한 장</td></tr>
-        <tr><td>4. AI 가위바위보</td><td>물체 분류</td><td>ID1: 가위, ID2: 바위, ID3: 보</td></tr>
-        <tr><td>5. 분리수거 도우미</td><td>물체 분류</td><td>ID1: 캔, ID2: 페트병, ID3: 종이</td></tr>
-        <tr><td>6. 무인 계산대</td><td>바코드 인식</td><td>ID1~3: 과자 바코드 3개</td></tr>
-    </table>
-    <div class="tip"><b>여러 개를 학습할 때</b>: 허스키렌즈 기능 메뉴에서 해당 기능을 길게 눌러 <code>Learn Multiple</code>을 켜야
-        ID1, ID2, ID3…을 차례로 학습할 수 있어요.</div>
+    <div class="list" style="margin-top:24px">
+        <div class="row" style="align-items:center"><span class="tile bg-grey">🚀</span><div class="txt">
+            <div class="t">시작 프로젝트</div><div class="d">보이는 ID를 로봇이 말해 줘요. 처음 연결했을 때 잘 되는지 확인해 봐요.</div></div>
+            <a class="btn m" data-example="ex00-start.sb3">열기</a><a class="btn m grey" data-example="ex00-start.sb3" data-mode="download">내려받기</a></div>
+    </div>
+
+    <div class="cards three" style="margin-top:16px">
+
+        <div class="card"><span class="tile bg-purple">🤖</span>
+            <div class="badges"><span class="badge blue">얼굴 인식</span></div>
+            <h3>나를 알아보는 로봇</h3><p>아는 친구에겐 인사하고, 처음 보는 얼굴에겐 “누구세요?” 하고 물어요.</p>
+            <div class="learn"><b>배워요</b> · 조건문, ID 0의 뜻<br><b>생각해요</b> · 얼굴 데이터는 누구의 것일까?</div>
+            <div class="foot"><a class="btn l" data-example="ex01-face-robot.sb3">열기</a><a class="btn l grey" data-example="ex01-face-robot.sb3" data-mode="download">내려받기</a></div></div>
+
+        <div class="card"><span class="tile bg-yellow">✨</span>
+            <div class="badges"><span class="badge blue">색 인식</span></div>
+            <h3>따라다니는 반딧불</h3><p>색깔 카드를 움직이면 반딧불이 따라오고, 가까이 대면 커져요.</p>
+            <div class="learn"><b>배워요</b> · 좌표 바꾸기, 너비와 거리</div>
+            <div class="foot"><a class="btn l" data-example="ex02-firefly.sb3">열기</a><a class="btn l grey" data-example="ex02-firefly.sb3" data-mode="download">내려받기</a></div></div>
+
+        <div class="card"><span class="tile bg-red">🍎</span>
+            <div class="badges"><span class="badge blue">색 인식</span><span class="badge">게임</span></div>
+            <h3>사과 받기 게임</h3><p>색깔 카드로 바구니를 움직여 떨어지는 사과를 받아요.</p>
+            <div class="learn"><b>배워요</b> · 변수(점수), 닿았는가?, 반복</div>
+            <div class="foot"><a class="btn l" data-example="ex03-apple-game.sb3">열기</a><a class="btn l grey" data-example="ex03-apple-game.sb3" data-mode="download">내려받기</a></div></div>
+
+        <div class="card"><span class="tile bg-orange">✌️</span>
+            <div class="badges"><span class="badge blue">물체 분류</span><span class="badge">게임</span></div>
+            <h3>AI 가위바위보</h3><p>가위·바위·보를 가르치고 컴퓨터와 대결해요.</p>
+            <div class="learn"><b>배워요</b> · 리스트, 나머지로 승패 정하기<br><b>실험해요</b> · 학습 데이터와 정확도</div>
+            <div class="foot"><a class="btn l" data-example="ex04-rps.sb3">열기</a><a class="btn l grey" data-example="ex04-rps.sb3" data-mode="download">내려받기</a></div></div>
+
+        <div class="card"><span class="tile bg-green">♻️</span>
+            <div class="badges"><span class="badge blue">물체 분류</span><span class="badge">생활 속 문제</span></div>
+            <h3>분리수거 도우미</h3><p>캔·페트병·종이를 보여 주면 알맞은 통을 가리켜요.</p>
+            <div class="learn"><b>배워요</b> · “나타났을 때” 블록<br><b>생각해요</b> · AI는 왜 헷갈릴까?</div>
+            <div class="foot"><a class="btn l" data-example="ex05-recycle.sb3">열기</a><a class="btn l grey" data-example="ex05-recycle.sb3" data-mode="download">내려받기</a></div></div>
+
+        <div class="card"><span class="tile bg-teal">🛒</span>
+            <div class="badges"><span class="badge blue">바코드 (프로)</span><span class="badge">미래사회</span></div>
+            <h3>무인 계산대</h3><p>바코드를 찍으면 장바구니에 담고 합계를 계산해요.</p>
+            <div class="learn"><b>배워요</b> · 리스트 2개 연결하기<br><b>토론해요</b> · 무인화와 일자리</div>
+            <div class="foot"><a class="btn l" data-example="ex06-checkout.sb3">열기</a><a class="btn l grey" data-example="ex06-checkout.sb3" data-mode="download">내려받기</a></div></div>
+    </div>
+
+    <section class="block">
+        <h2>무엇을 학습시킬까요?</h2>
+        <table class="table">
+            <tr><th>예제</th><th>허스키렌즈 기능</th><th>학습시킬 것</th></tr>
+            <tr><td>나를 알아보는 로봇</td><td>얼굴 인식</td><td>ID1 내 얼굴, ID2 짝 얼굴</td></tr>
+            <tr><td>따라다니는 반딧불</td><td>색 인식</td><td>ID1 색깔 카드 한 장</td></tr>
+            <tr><td>사과 받기 게임</td><td>색 인식</td><td>ID1 색깔 카드 한 장</td></tr>
+            <tr><td>AI 가위바위보</td><td>물체 분류</td><td>ID1 가위, ID2 바위, ID3 보</td></tr>
+            <tr><td>분리수거 도우미</td><td>물체 분류</td><td>ID1 캔, ID2 페트병, ID3 종이</td></tr>
+            <tr><td>무인 계산대</td><td>바코드 인식</td><td>ID1~3 과자 바코드</td></tr>
+        </table>
+        <div class="callout"><span class="ic">💡</span><span>여러 개를 학습하려면 허스키렌즈에서 기능을 길게 눌러 <code>Learn Multiple</code>을 켜야 해요.</span></div>
+    </section>
 </main>
 <div id="site-footer"></div>
 <script src="assets/site.js"></script>

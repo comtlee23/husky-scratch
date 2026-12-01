@@ -176,30 +176,32 @@
     // 상태 패널 (연결 버튼, 가상 허스키렌즈)
     // ---------------------------------------------------------------
     // 0번은 '학습되지 않은 물체(ID 0)'
-    const SIM_COLORS = ['#95a5a6', '#e74c3c', '#3498db', '#2ecc71', '#f39c12', '#9b59b6'];
+    const SIM_COLORS = ['#8b95a1', '#f04452', '#3182f6', '#03b26c', '#fe9800', '#a234c7'];
 
     const css = `
-#hl-panel{position:fixed;right:16px;bottom:16px;width:256px;background:#fff;border:2px solid #e8743b;border-radius:12px;
-box-shadow:0 6px 24px rgba(0,0,0,.18);font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;font-size:13px;color:#333;z-index:9999;user-select:none}
-#hl-panel .hl-head{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#e8743b;color:#fff;border-radius:9px 9px 0 0;cursor:move;font-weight:700}
-#hl-panel .hl-head .hl-dot{width:10px;height:10px;border-radius:50%;background:#bbb;border:2px solid #fff}
+#hl-panel{position:fixed;right:16px;bottom:16px;width:264px;background:#fff;border:1px solid #e5e8eb;border-radius:16px;
+box-shadow:0 8px 24px rgba(25,31,40,.12);font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+font-size:13px;color:#191f28;z-index:9999;user-select:none;-webkit-font-smoothing:antialiased}
+#hl-panel .hl-head{display:flex;align-items:center;gap:8px;padding:12px 14px;cursor:move;font-weight:700;font-size:14px}
+#hl-panel .hl-head .hl-dot{width:8px;height:8px;border-radius:50%;background:#b0b8c1}
 #hl-panel .hl-head .hl-title{flex:1}
-#hl-panel .hl-head button{background:transparent;border:0;color:#fff;font-size:16px;cursor:pointer;padding:0 4px}
-#hl-panel .hl-body{padding:10px}
+#hl-panel .hl-head button{background:#f2f4f6;border:0;color:#6b7684;width:26px;height:26px;border-radius:8px;cursor:pointer;font-size:12px}
+#hl-panel .hl-body{padding:0 14px 14px}
 #hl-panel.hl-min .hl-body{display:none}
 #hl-panel .hl-row{display:flex;gap:6px;margin-bottom:8px;align-items:center}
-#hl-panel .hl-btn{flex:1;padding:7px 6px;border-radius:8px;border:1px solid #e8743b;background:#fff3ec;color:#b34d1c;font-weight:700;cursor:pointer;font-size:12px}
-#hl-panel .hl-btn.hl-primary{background:#e8743b;color:#fff}
-#hl-panel .hl-btn:disabled{opacity:.5;cursor:default}
-#hl-panel select{flex:1;padding:4px;border-radius:6px;border:1px solid #ccc;font-size:12px}
-#hl-panel .hl-msg{font-size:12px;color:#666;line-height:1.5;margin-bottom:6px}
-#hl-panel .hl-result{font-family:Consolas,monospace;font-size:11px;background:#f6f6f6;border-radius:6px;padding:6px;max-height:84px;overflow:auto;white-space:pre}
-#hl-panel .hl-sim{display:none;margin-top:8px}
+#hl-panel .hl-btn{flex:1;height:38px;border-radius:10px;border:0;background:#e8f3ff;color:#1b64da;font:600 13px/1 inherit;font-family:inherit;cursor:pointer}
+#hl-panel .hl-btn.hl-primary{background:#3182f6;color:#fff}
+#hl-panel .hl-btn:hover{filter:brightness(.97)}
+#hl-panel .hl-btn:disabled{opacity:.4;cursor:default}
+#hl-panel select{flex:1;height:32px;padding:0 8px;border-radius:8px;border:0;background:#f2f4f6;color:#4e5968;font:500 12px inherit;font-family:inherit}
+#hl-panel .hl-msg{font-size:12.5px;color:#4e5968;line-height:1.5;margin-bottom:10px}
+#hl-panel .hl-result{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:#4e5968;background:#f9fafb;border-radius:10px;padding:8px 10px;max-height:84px;overflow:auto;white-space:pre}
+#hl-panel .hl-sim{display:none;margin-top:10px}
 #hl-panel.hl-sim-on .hl-sim{display:block}
-#hl-panel canvas{width:100%;border-radius:6px;background:#222;display:block;cursor:pointer;touch-action:none}
-#hl-panel .hl-ids{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin-top:6px}
-#hl-panel .hl-ids button{border-radius:6px;border:2px solid #ccc;background:#fff;font-weight:700;cursor:pointer;padding:4px 0;font-size:11px}
-#hl-panel .hl-tip{font-size:11px;color:#888;margin-top:4px;line-height:1.4}
+#hl-panel canvas{width:100%;border-radius:10px;background:#191f28;display:block;cursor:pointer;touch-action:none}
+#hl-panel .hl-ids{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:8px}
+#hl-panel .hl-ids button{height:30px;border-radius:8px;border:1.5px solid #e5e8eb;background:#fff;font-weight:700;cursor:pointer;font-size:11px;font-family:inherit;padding:0}
+#hl-panel .hl-tip{font-size:11px;color:#8b95a1;margin-top:6px;line-height:1.45}
 `;
 
     class Panel {
@@ -219,9 +221,9 @@ box-shadow:0 6px 24px rgba(0,0,0,.18);font-family:"Pretendard","Noto Sans KR","M
             el.id = 'hl-panel';
             el.innerHTML = `
 <div class="hl-head"><span class="hl-dot"></span><span class="hl-title">허스키렌즈</span>
-<button class="hl-minbtn" title="접기/펴기">▾</button></div>
+<button class="hl-minbtn" title="접기/펴기">—</button></div>
 <div class="hl-body">
-  <div class="hl-msg hl-status">연결되지 않음</div>
+  <div class="hl-msg hl-status">USB로 꽂고 연결을 눌러 주세요</div>
   <div class="hl-row">
     <select class="hl-baud" title="허스키렌즈 설정의 Protocol Type과 같게 맞추세요">
       <option value="9600">속도 9600</option>
@@ -230,8 +232,8 @@ box-shadow:0 6px 24px rgba(0,0,0,.18);font-family:"Pretendard","Noto Sans KR","M
     </select>
   </div>
   <div class="hl-row">
-    <button class="hl-btn hl-primary hl-connect">🔌 USB 연결</button>
-    <button class="hl-btn hl-simbtn">🎮 가상 모드</button>
+    <button class="hl-btn hl-primary hl-connect">USB 연결</button>
+    <button class="hl-btn hl-simbtn">가상 모드</button>
   </div>
   <div class="hl-result">인식 결과가 여기에 보여요</div>
   <div class="hl-sim">
@@ -333,25 +335,25 @@ box-shadow:0 6px 24px rgba(0,0,0,.18);font-family:"Pretendard","Noto Sans KR","M
 
             this.el.classList.toggle('hl-sim-on', ext.simulation);
             if (ext.simulation) {
-                dot.style.background = '#9b59b6';
-                status.textContent = `🎮 가상 허스키렌즈 사용 중 · ${algorithmName(ext.algorithm)}`;
+                dot.style.background = '#a234c7';
+                status.textContent = `가상 허스키렌즈로 연습 중이에요 · ${algorithmName(ext.algorithm)}`;
             } else if (connected) {
-                dot.style.background = ext.lastResponseOk ? '#2ecc71' : '#f1c40f';
+                dot.style.background = ext.lastResponseOk ? '#03b26c' : '#ffc342';
                 status.textContent = ext.lastResponseOk ?
-                    `✅ 연결됨 · ${algorithmName(ext.algorithm)}` :
-                    '⚠️ 포트는 열렸지만 응답이 없어요. 속도(Protocol Type)를 확인하세요.';
+                    `연결됐어요 · ${algorithmName(ext.algorithm)}` :
+                    '대답이 없어요. 기기 설정의 속도와 아래 속도를 같게 맞춰 주세요.';
             } else {
-                dot.style.background = '#bbb';
-                status.textContent = ext.message || '연결되지 않음 · USB 연결을 누르세요';
+                dot.style.background = '#b0b8c1';
+                status.textContent = ext.message || 'USB로 꽂고 연결을 눌러 주세요';
             }
-            connectBtn.textContent = connected ? '연결 끊기' : '🔌 USB 연결';
+            connectBtn.textContent = connected ? '연결 끊기' : 'USB 연결';
             connectBtn.disabled = ext.simulation;
-            simBtn.textContent = ext.simulation ? '가상 모드 끄기' : '🎮 가상 모드';
+            simBtn.textContent = ext.simulation ? '가상 모드 끄기' : '가상 모드';
             simBtn.disabled = Boolean(connected);
 
             const res = this.el.querySelector('.hl-result');
             if (ext.objects.length === 0) {
-                res.textContent = '인식된 것이 없어요';
+                res.textContent = '아직 보이는 게 없어요';
             } else {
                 res.textContent = ext.objects.map(o => (
                     `ID ${o.id}  x:${o.x} y:${o.y} 너비:${o.w} 높이:${o.h}`
@@ -371,7 +373,7 @@ box-shadow:0 6px 24px rgba(0,0,0,.18);font-family:"Pretendard","Noto Sans KR","M
         draw () {
             const canvas = this.el.querySelector('canvas');
             const ctx = canvas.getContext('2d');
-            ctx.fillStyle = '#2b2b2b';
+            ctx.fillStyle = '#191f28';
             ctx.fillRect(0, 0, CAM_W, CAM_H);
             ctx.strokeStyle = 'rgba(255,255,255,.25)';
             ctx.beginPath();

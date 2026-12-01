@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>허스키 블록코딩 · 허스키렌즈로 하는 AI 블록코딩</title>
+<title>허스키 블록코딩</title>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="home">
@@ -11,70 +11,69 @@
 <main>
     <section class="hero">
         <div>
-            <span style="display:inline-block;background:#fff;border:1px solid var(--line);color:var(--orange-dark);font-weight:700;font-size:13px;border-radius:999px;padding:3px 12px">로그인·설치 없이</span>
-            <h1>허스키렌즈가 본 것으로<br>스프라이트를 움직여요</h1>
-            <p class="lead">허스키렌즈 프로를 USB로 꽂고 브라우저에서 바로 블록코딩을 해요.
-                AI 카메라가 학습한 얼굴, 색깔, 물체, 바코드를 블록으로 받아 게임과 생활 속 도우미를 만들어요.</p>
+            <p class="eyebrow">로그인도, 설치도 필요 없어요</p>
+            <h1>AI 카메라가 본 걸로<br><em>내 캐릭터를 움직여요</em></h1>
+            <p class="lead">허스키렌즈를 USB로 꽂고 블록만 끼우면 돼요.
+                친구 얼굴, 색깔 카드, 손 모양을 알아보는 게임을 만들어 봐요.</p>
             <div class="actions">
-                <a class="btn" href="app/editor.html" target="_blank" rel="noopener">▶ 편집기 열기</a>
-                <a class="btn ghost" href="start.html">처음이라면: 연결하는 방법</a>
+                <a class="btn" href="app/editor.html" target="_blank" rel="noopener">편집기 열기</a>
+                <a class="btn weak" href="start.html">처음이에요</a>
             </div>
-            <div id="serial-support" style="margin-top:16px"></div>
+            <div id="serial-support" style="margin-top:24px"></div>
         </div>
-        <div class="hero-art">
-            <svg viewBox="0 0 360 240" width="100%" role="img" aria-label="허스키렌즈에서 무대로 데이터가 가는 그림">
-                <rect x="10" y="60" width="110" height="90" rx="16" fill="#E8743B"/>
-                <circle cx="65" cy="105" r="28" fill="#fff"/><circle cx="65" cy="105" r="13" fill="#333"/>
-                <text x="65" y="178" text-anchor="middle" font-size="14" font-weight="700" fill="#555">허스키렌즈</text>
-                <path d="M128 105 H200" stroke="#E8743B" stroke-width="4" stroke-dasharray="8 6"/>
-                <polygon points="200,97 214,105 200,113" fill="#E8743B"/>
-                <text x="168" y="92" text-anchor="middle" font-size="12" fill="#888">USB</text>
-                <rect x="220" y="40" width="130" height="130" rx="12" fill="#fff" stroke="#ddd" stroke-width="2"/>
-                <rect x="232" y="52" width="106" height="74" rx="6" fill="#FFF3EC"/>
-                <rect x="262" y="70" width="36" height="36" rx="8" fill="#E8743B"/>
-                <circle cx="273" cy="85" r="4" fill="#fff"/><circle cx="287" cy="85" r="4" fill="#fff"/>
-                <rect x="232" y="134" width="70" height="12" rx="6" fill="#E8743B"/>
-                <rect x="232" y="150" width="90" height="12" rx="6" fill="#FFBF00"/>
-                <text x="285" y="190" text-anchor="middle" font-size="14" font-weight="700" fill="#555">블록코딩 무대</text>
-            </svg>
+        <div class="hero-visual" aria-hidden="true">
+            <div class="mock-row"><span class="tile sm bg-blue">📷</span>
+                <div><div class="t">허스키렌즈</div><div class="d">USB로 연결됨</div></div><span class="r">● 연결됨</span></div>
+            <div class="mock-row"><span class="tile sm bg-orange">🙂</span>
+                <div><div class="t">ID 1 · 내 얼굴</div><div class="d">x 160 · y 120</div></div><span class="r">찾았어요</span></div>
+            <div class="mock-row"><span class="tile sm bg-green">✌️</span>
+                <div><div class="t">ID 2 · 가위</div><div class="d">물체 분류</div></div><span class="r">찾았어요</span></div>
+            <div class="mock-row"><span class="tile sm bg-purple">🤖</span>
+                <div><div class="t">로봇</div><div class="d">“안녕, 1번 친구!”</div></div></div>
         </div>
     </section>
 
-    <h2>3단계로 시작하기</h2>
-    <ol class="steps">
-        <li><b>허스키렌즈 설정 확인</b> — 허스키렌즈 메뉴에서 <code>General Settings → Protocol Type</code>을
-            <b>Serial 115200</b>으로 맞춰 두세요. (한 번만 하면 돼요)</li>
-        <li><b>USB로 연결하고 편집기 열기</b> — 데이터 전송이 되는 USB 케이블로 컴퓨터에 꽂고, 크롬·엣지·웨일에서 편집기를 열어요.</li>
-        <li><b>🔌 USB 연결 누르기</b> — 화면 오른쪽 아래 허스키렌즈 창에서 연결을 누르고 목록에서 기기를 고르면 끝!
-            기기가 없으면 <b>🎮 가상 모드</b>로 똑같이 연습할 수 있어요.</li>
-    </ol>
+    <section class="block">
+        <h2>3단계면 시작할 수 있어요</h2>
+        <div class="list">
+            <div class="row"><span class="num">1</span><div class="txt">
+                <div class="t">허스키렌즈 설정 맞추기</div>
+                <div class="d">설정에서 <code>Protocol Type</code>을 <b>Serial 115200</b>으로 바꿔요. 한 번만 하면 돼요.</div></div></div>
+            <div class="row"><span class="num">2</span><div class="txt">
+                <div class="t">USB로 꽂고 편집기 열기</div>
+                <div class="d">크롬, 엣지, 웨일 중 하나로 편집기를 열어요.</div></div></div>
+            <div class="row"><span class="num">3</span><div class="txt">
+                <div class="t">연결 누르기</div>
+                <div class="d">오른쪽 아래 허스키렌즈 창에서 <b>USB 연결</b>을 눌러요. 기기가 없으면 <b>가상 모드</b>로 똑같이 연습할 수 있어요.</div></div></div>
+        </div>
+    </section>
 
-    <h2>무엇을 만들 수 있나요?</h2>
-    <div class="grid">
-        <div class="card"><span class="tag">얼굴 인식</span><h3>🤖 나를 알아보는 로봇</h3>
-            <p>학습한 친구 얼굴이 보이면 이름을 불러 인사해요.</p>
-            <div class="actions"><a class="btn small" data-example="ex01-face-robot.sb3">열기</a></div></div>
-        <div class="card"><span class="tag">색 인식</span><h3>🍎 사과 받기 게임</h3>
-            <p>색깔 카드를 움직여 바구니를 조종해요. 몸이 곧 컨트롤러!</p>
-            <div class="actions"><a class="btn small" data-example="ex03-apple-game.sb3">열기</a></div></div>
-        <div class="card"><span class="tag">물체 분류</span><h3>✌️ AI 가위바위보</h3>
-            <p>손 모양을 학습시키고 컴퓨터와 대결해요.</p>
-            <div class="actions"><a class="btn small" data-example="ex04-rps.sb3">열기</a></div></div>
-        <div class="card"><span class="tag">바코드 (프로)</span><h3>🛒 무인 계산대</h3>
-            <p>상품 바코드를 찍으면 장바구니에 담고 합계를 계산해요.</p>
-            <div class="actions"><a class="btn small" data-example="ex06-checkout.sb3">열기</a></div></div>
-    </div>
-    <p style="margin-top:14px"><a href="examples.html">예제 6개 모두 보기 →</a></p>
+    <section class="block">
+        <h2>이런 걸 만들 수 있어요</h2>
+        <div class="cards four">
+            <a class="card" data-example="ex01-face-robot.sb3"><span class="tile bg-purple">🤖</span>
+                <h3>나를 알아보는 로봇</h3><p>내 얼굴을 보면 이름을 불러 인사해요.</p></a>
+            <a class="card" data-example="ex03-apple-game.sb3"><span class="tile bg-red">🍎</span>
+                <h3>사과 받기 게임</h3><p>색깔 카드를 흔들어 바구니를 움직여요.</p></a>
+            <a class="card" data-example="ex04-rps.sb3"><span class="tile bg-yellow">✌️</span>
+                <h3>AI 가위바위보</h3><p>손 모양을 가르치고 컴퓨터와 대결해요.</p></a>
+            <a class="card" data-example="ex05-recycle.sb3"><span class="tile bg-green">♻️</span>
+                <h3>분리수거 도우미</h3><p>물건을 보여 주면 어느 통인지 알려 줘요.</p></a>
+        </div>
+        <p style="margin-top:20px"><a href="examples.html">예제 7개 모두 보기 ›</a></p>
+    </section>
 
-    <h2>선생님께</h2>
-    <div class="grid">
-        <a class="card" href="lessons.html" style="text-decoration:none;color:inherit">
-            <h3>📘 8차시 수업 안내</h3><p>차시별 목표, 활동, 핵심 질문, 평가 포인트를 정리했어요.</p></a>
-        <a class="card" href="worksheet.html" style="text-decoration:none;color:inherit">
-            <h3>📝 학생 활동지</h3><p>AI 오류 사냥 기록지, 프로젝트 기획서를 바로 인쇄할 수 있어요.</p></a>
-        <a class="card" href="blocks.html" style="text-decoration:none;color:inherit">
-            <h3>🧩 블록 사전</h3><p>허스키렌즈 블록마다 뜻과 좌표 변환 원리를 설명해요.</p></a>
-    </div>
+    <section class="block">
+        <h2>선생님을 위한 자료</h2>
+        <div class="list">
+            <a class="row" href="lessons.html"><span class="tile sm bg-blue">📘</span><div class="txt">
+                <div class="t">8차시 수업 안내</div><div class="d">차시별 목표, 활동, 핵심 질문, 평가 포인트</div></div><span class="chev">›</span></a>
+            <a class="row" href="worksheet.html"><span class="tile sm bg-orange">📝</span><div class="txt">
+                <div class="t">학생 활동지</div><div class="d">AI 오류 사냥 기록지, 프로젝트 기획서 바로 인쇄</div></div><span class="chev">›</span></a>
+            <a class="row" href="blocks.html"><span class="tile sm bg-teal">🧩</span><div class="txt">
+                <div class="t">블록 사전</div><div class="d">블록마다 하는 일과 좌표 바꾸는 원리</div></div><span class="chev">›</span></a>
+        </div>
+    </section>
 </main>
 <div id="site-footer"></div>
 <script src="assets/site.js"></script>

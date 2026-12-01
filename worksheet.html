@@ -6,29 +6,35 @@
 <title>활동지 · 허스키 블록코딩</title>
 <link rel="stylesheet" href="assets/style.css">
 <style>
-    .sheet { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 32px; margin-bottom: 24px; }
-    .sheet h2 { margin-top: 0; border: 0; }
-    .who { display: flex; gap: 18px; margin-bottom: 14px; font-weight: 600; }
-    .who span { border-bottom: 1px solid #999; min-width: 110px; display: inline-block; }
-    .sheet td { height: 44px; }
-    .box { border: 1px solid #ccc; border-radius: 8px; min-height: 90px; padding: 8px; margin: 6px 0 14px; color: #999; font-size: 13px; }
-    .box.tall { min-height: 150px; }
-    @media print { .sheet { border: 0; padding: 0; } }
+    .sheet { background: #fff; border: 1px solid var(--border); border-radius: var(--r-card); padding: 32px; margin-top: 24px; }
+    .sheet h2 { margin: 0 0 8px; }
+    .who { display: flex; gap: 20px; flex-wrap: wrap; margin: 12px 0 20px; color: var(--body); font-weight: 600; }
+    .who span { border-bottom: 1px solid var(--grey600); min-width: 96px; display: inline-block; }
+    .sheet h3 { margin: 24px 0 8px; }
+    .sheet table { width: 100%; border-collapse: collapse; }
+    .sheet th, .sheet td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+    .sheet th { background: var(--grey50); color: var(--grey600); font-size: .875rem; }
+    .sheet td { height: 46px; }
+    .box { border: 1px solid var(--border); border-radius: 12px; min-height: 96px; padding: 10px 12px; color: var(--muted); font-size: .875rem; }
+    .box.tall { min-height: 160px; }
+    .opts { color: var(--body); }
+    @media print { .sheet th, .sheet td, .box { border-color: #999; } }
 </style>
 </head>
 <body data-page="worksheet">
 <div id="site-header"></div>
 <main>
-    <div class="no-print">
-        <h1>학생 활동지</h1>
-        <p class="lead">아래 두 장을 그대로 인쇄해 쓰세요. 인쇄하면 메뉴와 버튼은 빠지고 활동지만 나와요.</p>
-        <p><button class="btn" onclick="window.print()">🖨️ 활동지 인쇄하기</button></p>
+    <div class="page-head no-print">
+        <p class="eyebrow">활동지</p>
+        <h1>인쇄해서 바로 써요</h1>
+        <p class="lead">메뉴와 버튼은 빠지고 활동지 두 장만 인쇄돼요.</p>
+        <button class="btn" onclick="window.print()">활동지 인쇄하기</button>
     </div>
 
     <section class="sheet">
         <h2>활동지 1. AI 오류 사냥 기록지</h2>
         <div class="who">학년 반 <span></span> 번호 <span></span> 이름 <span></span> 모둠 <span></span></div>
-        <p><b>사용한 기능</b>: □ 얼굴 인식 □ 색 인식 □ 물체 분류 □ 바코드 □ 기타(　　　　)</p>
+        <p class="opts"><b>사용한 기능</b> · □ 얼굴 인식 □ 색 인식 □ 물체 분류 □ 바코드 □ 기타(　　　　)</p>
         <h3>1) AI가 틀린 순간을 찾아요</h3>
         <table>
             <tr><th style="width:8%">번호</th><th style="width:28%">보여 준 것</th><th style="width:22%">AI의 답(ID)</th><th>왜 틀렸을까? (조명, 각도, 거리, 배경, 데이터 부족…)</th></tr>
