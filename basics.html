@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>허스키렌즈 알아보기 · 허스키 블록코딩</title>
+<link rel="stylesheet" href="assets/style.css?v=3">
+</head>
+<body data-page="basics">
+<div id="site-header"></div>
+<main>
+    <div class="page-head">
+        <p class="eyebrow">허스키렌즈 알아보기</p>
+        <h1>처음 만나는 AI 카메라,<br>허스키렌즈</h1>
+        <p class="lead">버튼 두 개만 알면 누구나 쓸 수 있어요. 그림을 보면서 하나씩 따라 해 봐요.</p>
+        <nav class="toc">
+            <a href="#what">1. 허스키렌즈란?</a><a href="#look">2. 생김새</a><a href="#buttons">3. 버튼 두 개</a>
+            <a href="#screen">4. 화면 읽는 법</a><a href="#face">5. 얼굴 가르치기</a><a href="#multi">6. 여러 명 가르치기</a>
+            <a href="#forget">7. 잊게 하기</a><a href="#funcs">8. 기능 9가지</a><a href="#tips">9. 잘 가르치는 꿀팁</a><a href="#quiz">10. 확인 퀴즈</a>
+        </nav>
+    </div>
+
+    <section class="block" id="what">
+        <h2>1. 허스키렌즈는 무엇일까요?</h2>
+        <p class="lead">허스키렌즈는 <b>스스로 보고 배우는 AI 카메라</b>예요. 보통 카메라는 사진을 찍기만 하지만,
+            허스키렌즈는 사람이 가르쳐 준 얼굴이나 물건을 기억했다가 다음에 다시 보면 <b>“아, 이거 아까 배운 거다!”</b> 하고 알아봐요.</p>
+        <figure class="fig"><svg viewBox="0 0 640 200" width="100%" role="img" aria-label="학습하고 인식하는 과정 그림" font-family="Pretendard Variable, Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif">
+<g><rect x="10" y="30" width="170" height="130" rx="16" fill="#fff"/><text x="95" y="100" text-anchor="middle" font-size="56">🙂</text>
+<text x="95" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="#4e5968">이 얼굴은 ID 1이야</text>
+<text x="95" y="190" text-anchor="middle" font-size="16" font-weight="800" fill="#3182f6">① 가르치기(학습)</text></g>
+<path d="M190 95 H 225" stroke="#b0b8c1" stroke-width="4" marker-end="url(#gx)"/>
+<g><rect x="235" y="30" width="170" height="130" rx="16" fill="#fff"/><text x="320" y="100" text-anchor="middle" font-size="56">🧠</text>
+<text x="320" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="#4e5968">눈, 코, 입 특징 기억</text>
+<text x="320" y="190" text-anchor="middle" font-size="16" font-weight="800" fill="#3182f6">② 기억하기</text></g>
+<path d="M415 95 H 450" stroke="#b0b8c1" stroke-width="4" marker-end="url(#gx)"/>
+<g><rect x="460" y="30" width="170" height="130" rx="16" fill="#fff"/><text x="545" y="96" text-anchor="middle" font-size="56">🙂</text>
+<rect x="500" y="40" width="90" height="74" fill="none" stroke="#3182f6" stroke-width="4"/>
+<text x="545" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="#4e5968">“ID 1이다!”</text>
+<text x="545" y="190" text-anchor="middle" font-size="16" font-weight="800" fill="#3182f6">③ 알아보기(인식)</text></g>
+<defs><marker id="gx" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b0b8c1"/></marker></defs>
+</svg><p class="cap">가르치고(학습) → 기억하고 → 알아봐요(인식). 우리가 공부하는 과정과 비슷해요.</p></figure>
+        <div class="callout blue"><span class="ic">💡</span><span><b>ID가 뭐예요?</b> 허스키렌즈가 배운 것에 붙이는 <b>번호표</b>예요.
+            처음 배운 것은 ID 1, 두 번째로 배운 것은 ID 2가 돼요. 우리 반 출석 번호처럼 생각하면 쉬워요.</span></div>
+    </section>
+
+    <section class="block" id="look">
+        <h2>2. 생김새를 살펴봐요</h2>
+        <div class="two">
+            <figure class="fig"><svg viewBox="0 0 520 380" width="100%" role="img" aria-label="허스키렌즈 뒷면(화면 쪽) 그림" font-family="Pretendard Variable, Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif">
+<rect x="110" y="70" width="300" height="250" rx="18" fill="#2b2f36"/>
+<rect x="130" y="95" width="260" height="195" rx="6" fill="#dfe6ee"/>
+<text x="260" y="210" text-anchor="middle" font-size="70">🙂</text>
+<rect x="130" y="95" width="260" height="22" fill="rgba(0,0,0,.45)"/>
+<text x="260" y="111" text-anchor="middle" font-size="12" fill="#fff">Face recognition</text>
+<rect x="150" y="48" width="46" height="26" rx="6" fill="#8b95a1"/>
+<g fill="#6b7684"><rect x="152" y="40" width="6" height="10" rx="2"/><rect x="162" y="40" width="6" height="10" rx="2"/><rect x="172" y="40" width="6" height="10" rx="2"/><rect x="182" y="40" width="6" height="10" rx="2"/></g>
+<rect x="325" y="48" width="40" height="26" rx="8" fill="#8b95a1"/>
+<line x1="173" y1="38" x2="120" y2="14" stroke="#3182f6" stroke-width="2"/>
+<rect x="8" y="0" width="150" height="26" rx="13" fill="#3182f6"/>
+<text x="83" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">① 기능 버튼</text>
+<line x1="345" y1="46" x2="400" y2="14" stroke="#03b26c" stroke-width="2"/>
+<rect x="362" y="0" width="150" height="26" rx="13" fill="#03b26c"/>
+<text x="437" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">② 학습 버튼</text>
+<line x1="390" y1="190" x2="440" y2="190" stroke="#fe9800" stroke-width="2"/>
+<rect x="440" y="176" width="76" height="26" rx="13" fill="#fe9800"/>
+<text x="478" y="194" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">③ 화면</text>
+<rect x="245" y="318" width="30" height="12" rx="3" fill="#8b95a1"/>
+<line x1="260" y1="332" x2="260" y2="350" stroke="#a234c7" stroke-width="2"/>
+<rect x="180" y="350" width="160" height="26" rx="13" fill="#a234c7"/>
+<text x="260" y="368" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">④ USB 포트</text>
+<rect x="110" y="200" width="12" height="40" rx="3" fill="#8b95a1"/>
+<line x1="108" y1="220" x2="80" y2="220" stroke="#6b7684" stroke-width="2"/>
+<rect x="0" y="206" width="80" height="26" rx="13" fill="#6b7684"/>
+<text x="40" y="224" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">⑤ 4핀 단자</text>
+</svg><p class="cap">화면이 있는 쪽(뒷면). 위쪽에 버튼 두 개가 있어요.</p></figure>
+            <figure class="fig"><svg viewBox="0 0 520 330" width="100%" role="img" aria-label="허스키렌즈 앞면(카메라 쪽) 그림" font-family="Pretendard Variable, Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif">
+<rect x="110" y="40" width="300" height="250" rx="18" fill="#2b2f36"/>
+<circle cx="260" cy="160" r="54" fill="#11151a"/><circle cx="260" cy="160" r="34" fill="#25303d"/>
+<circle cx="260" cy="160" r="16" fill="#0b0e12"/><circle cx="250" cy="150" r="6" fill="#5a6b80"/>
+<circle cx="170" cy="100" r="9" fill="#fff9e7" stroke="#ffc342" stroke-width="3"/>
+<circle cx="350" cy="100" r="9" fill="#fff9e7" stroke="#ffc342" stroke-width="3"/>
+<circle cx="350" cy="235" r="9" fill="#3182f6"/>
+<line x1="314" y1="160" x2="440" y2="160" stroke="#3182f6" stroke-width="2"/>
+<rect x="420" y="146" width="96" height="28" rx="14" fill="#3182f6"/>
+<text x="468" y="165" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">카메라 눈</text>
+<line x1="160" y1="100" x2="80" y2="70" stroke="#fe9800" stroke-width="2"/>
+<rect x="0" y="56" width="100" height="28" rx="14" fill="#fe9800"/>
+<text x="50" y="75" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">보조 조명</text>
+<line x1="360" y1="235" x2="440" y2="262" stroke="#a234c7" stroke-width="2"/>
+<rect x="420" y="250" width="96" height="28" rx="14" fill="#a234c7"/>
+<text x="468" y="269" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">상태 불빛</text>
+</svg><p class="cap">카메라가 있는 쪽(앞면). 렌즈를 물건 쪽으로 향하게 해요.</p></figure>
+        </div>
+        <div class="list">
+            <div class="row"><span class="num">①</span><div class="txt"><div class="t">기능 버튼</div><div class="d">좌우로 <b>돌릴 수 있는</b> 버튼이에요. 기능을 바꾸거나 설정할 때 써요.</div></div></div>
+            <div class="row"><span class="num">②</span><div class="txt"><div class="t">학습 버튼</div><div class="d">그냥 <b>누르기만 하는</b> 버튼이에요. 허스키렌즈에게 무언가를 가르칠 때 써요.</div></div></div>
+            <div class="row"><span class="num">③</span><div class="txt"><div class="t">화면</div><div class="d">카메라에 보이는 모습과 인식 결과가 나와요.</div></div></div>
+            <div class="row"><span class="num">④</span><div class="txt"><div class="t">USB 포트</div><div class="d">컴퓨터와 연결하는 곳이에요. 꽂으면 전원이 켜져요.</div></div></div>
+            <div class="row"><span class="num">⑤</span><div class="txt"><div class="t">4핀 단자</div><div class="d">마이크로비트 같은 보드와 연결할 때 써요. 우리 수업에서는 쓰지 않아요.</div></div></div>
+        </div>
+        <div class="callout"><span class="ic">🔎</span><span>버튼 위치는 기기마다 조금 다를 수 있어요. <b>돌아가는 버튼이 기능 버튼</b>, <b>누르기만 하는 버튼이 학습 버튼</b>이라고 기억하면 헷갈리지 않아요.</span></div>
+        <div class="callout warn"><span class="ic">⚠️</span><span><b>조심해요</b> · 카메라 렌즈와 화면을 손가락으로 만지지 말고, 떨어뜨리지 않게 두 손으로 잡아요. 케이블은 당기지 말고 꽂는 부분을 잡고 빼요.</span></div>
+    </section>
+
+    <section class="block" id="buttons">
+        <h2>3. 버튼 두 개만 알면 돼요</h2>
+        <h3>① 기능 버튼 — 돌리고, 누르고</h3>
+        <figure class="fig"><svg viewBox="0 0 520 200" width="100%" role="img" aria-label="기능 버튼 사용법 그림" font-family="Pretendard Variable, Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif">
+<g transform="translate(90,100)">
+<circle r="46" fill="#e5e8eb"/><rect x="-26" y="-14" width="52" height="28" rx="8" fill="#8b95a1"/>
+<path d="M-70 -10 A 72 72 0 0 1 -40 -58" stroke="#3182f6" stroke-width="6" fill="none" marker-end="url(#ar)"/>
+<path d="M70 -10 A 72 72 0 0 0 40 -58" stroke="#3182f6" stroke-width="6" fill="none" marker-end="url(#ar)"/>
+<text y="82" text-anchor="middle" font-size="15" font-weight="700" fill="#191f28">왼쪽·오른쪽으로 돌리기</text>
+</g>
+<g transform="translate(260,100)">
+<circle r="46" fill="#e5e8eb"/><rect x="-26" y="-14" width="52" height="28" rx="8" fill="#8b95a1"/>
+<path d="M0 -80 V -30" stroke="#03b26c" stroke-width="6" marker-end="url(#ag)"/>
+<text y="82" text-anchor="middle" font-size="15" font-weight="700" fill="#191f28">짧게 '딸깍' 누르기</text>
+</g>
+<g transform="translate(430,100)">
+<circle r="46" fill="#e5e8eb"/><rect x="-26" y="-14" width="52" height="28" rx="8" fill="#8b95a1"/>
+<path d="M0 -80 V -30" stroke="#a234c7" stroke-width="10" marker-end="url(#ap)"/>
+<text x="34" y="-50" font-size="13" font-weight="700" fill="#a234c7">2초</text>
+<text y="82" text-anchor="middle" font-size="15" font-weight="700" fill="#191f28">꾸욱 길게 누르기</text>
+</g>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3182f6"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#03b26c"/></marker>
+<marker id="ap" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a234c7"/></marker>
+</defs></svg></figure>
+        <table class="table">
+            <tr><th>이렇게 하면</th><th>이런 일이 생겨요</th></tr>
+            <tr><td>왼쪽·오른쪽으로 돌리기</td><td>기능이 바뀌어요. 화면 맨 위의 이름이 Face recognition → Object tracking … 처럼 바뀌어요.</td></tr>
+            <tr><td>짧게 누르기</td><td>설정 화면에서 고른 항목을 선택해요.</td></tr>
+            <tr><td>2초 정도 길게 누르기</td><td>지금 기능의 <b>설정 화면</b>으로 들어가요. (여러 개 배우기 켜기 등)</td></tr>
+        </table>
+        <figure class="fig small"><svg viewBox="0 0 360 290" width="100%" role="img" aria-label="허스키렌즈 설정 메뉴 예시" font-family="Pretendard Variable, Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif"><rect width="360" height="290" rx="22" fill="#191f28"/><rect x="20" y="25" width="320" height="240" rx="6" fill="#0d1117"/><text x="180" y="52" text-anchor="middle" font-size="15" font-weight="700" fill="#8b95a1">기능 버튼을 돌리면 바뀌어요</text><text x="180" y="92" text-anchor="middle" font-size="15" font-weight="500" fill="#6b7684">Object tracking</text><rect x="40" y="118" width="280" height="38" rx="8" fill="#3182f6"/><text x="180" y="144" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">Face recognition</text><text x="180" y="196" text-anchor="middle" font-size="15" font-weight="500" fill="#6b7684">Object recognition</text></svg><p class="cap">기능 버튼을 돌리면 화면 맨 위의 기능 이름이 바뀌어요.</p></figure>
+
+        <h3 style="margin-top:32px">② 학습 버튼 — 가르치고, 잊게 하고</h3>
+        <table class="table">
+            <tr><th>이렇게 하면</th><th>이런 일이 생겨요</th></tr>
+            <tr><td>짧게 누르기</td><td>지금 화면 가운데에 있는 것을 <b>한 번 배워요.</b></td></tr>
+            <tr><td>길게 누른 채로 있기</td><td>누르고 있는 동안 <b>계속 배워요.</b> 이때 각도와 거리를 바꿔 보여 주면 더 똑똑해져요.</td></tr>
+            <tr><td>이미 배운 상태에서 짧게 누르기</td><td>“Click again to forget” 이 뜨고, 한 번 더 누르면 <b>배운 것을 잊어요.</b></td></tr>
+        </table>
+    </section>
+
+    <section class="block" id="screen">
+        <h2>4. 화면 읽는 법</h2>
+        <p class="sub">허스키렌즈는 상자의 <b>색깔</b>로 지금 상태를 알려 줘요. 이것만 알면 화면을 읽을 수 있어요.</p>
+        <div class="cards three">
+            <div class="card flat"><svg viewBox="0 0 360 290" width="100%" role="img" aria-label="허스키렌즈 화면 예시" font-family="Pretendard Variable, Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif"><rect x="0" y="0" width="360" height="290" rx="22" fill="#191f28"/><rect x="20" y="25" width="320" height="240" rx="6" fill="#dfe6ee"/><rect x="20" y="25" width="320" height="240" rx="6" fill="url(#bg)"/><defs><linearGradient id="bg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c9d6e3"/><stop offset="1" stop-color="#eef2f6"/></linearGradient></defs><text x="180" y="191.5" text-anchor="middle" font-size="110">🙂</text><rect x="120" y="87" width="120" height="132" fill="none" stroke="#ffffff" stroke-width="4" rx="2"/><rect x="120" y="63" width="48.8" height="22" fill="#ffffff"/><text x="126" y="80" font-size="15" font-weight="700" fill="#191f28">Face</text><g stroke="#ffc342" stroke-width="3"><line x1="180" y1="133" x2="180" y2="157"/><line x1="168" y1="145" x2="192" y2="145"/></g><rect x="20" y="25" width="320" height="26" fill="rgba(0,0,0,.45)"/><text x="180" y="44" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">Face recognition</text></svg><h3 style="margin-top:14px">⬜ 흰 상자</h3><p>“얼굴은 찾았는데, <b>누군지는 몰라요.</b>” 아직 배우지 않은 상태예요. (블록 코딩에서는 ID 0)</p></div>
+            <div class="card flat"><svg viewBox="0 0 360 290" width="100%" role="img" aria-label="허스키렌즈 화면 예시" font-family="Pretendard Variable, Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif"><rect x="0" y="0" width="360" height="290" rx="22" fill="#191f28"/><rect x="20" y="25" width="320" height="240" rx="6" fill="#dfe6ee"/><rect x="20" y="25" width="320" height="240" rx="6" fill="url(#bg)"/><defs><linearGradient id="bg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c9d6e3"/><stop offset="1" stop-color="#eef2f6"/></linearGradient></defs><text x="180" y="191.5" text-anchor="middle" font-size="110">🙂</text><rect x="120" y="87" width="120" height="132" fill="none" stroke="#ffc342" stroke-width="4" rx="2"/><rect x="120" y="63" width="113.19999999999999" height="22" fill="#ffc342"/><text x="126" y="80" font-size="15" font-weight="700" fill="#191f28">Learning...</text><g stroke="#ffc342" stroke-width="3"><line x1="180" y1="133" x2="180" y2="157"/><line x1="168" y1="145" x2="192" y2="145"/></g><rect x="20" y="25" width="320" height="26" fill="rgba(0,0,0,.45)"/><text x="180" y="44" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">Face recognition</text><rect x="60" y="205" width="240" height="40" rx="8" fill="rgba(25,31,40,.85)"/><text x="180" y="231" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">학습 버튼을 누르고 있어요</text></svg><h3 style="margin-top:14px">🟨 노란 상자</h3><p>“지금 <b>배우는 중</b>이에요!” 학습 버튼을 누르고 있을 때 보여요.</p></div>
+            <div class="card flat"><svg viewBox="0 0 360 290" width="100%" role="img" aria-label="허스키렌즈 화면 예시" font-family="Pretendard Variable, Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif"><rect x="0" y="0" width="360" height="290" rx="22" fill="#191f28"/><rect x="20" y="25" width="320" height="240" rx="6" fill="#dfe6ee"/><rect x="20" y="25" width="320" height="240" rx="6" fill="url(#bg)"/><defs><linearGradient id="bg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c9d6e3"/><stop offset="1" stop-color="#eef2f6"/></linearGradient></defs><text x="180" y="191.5" text-anchor="middle" font-size="110">🙂</text><rect x="120" y="87" width="120" height="132" fill="none" stroke="#3182f6" stroke-width="4" rx="2"/><rect x="120" y="63" width="94.8" height="22" fill="#3182f6"/><text x="126" y="80" font-size="15" font-weight="700" fill="#ffffff">Face: ID1</text><rect x="20" y="25" width="320" height="26" fill="rgba(0,0,0,.45)"/><text x="180" y="44" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">Face recognition</text></svg><h3 style="margin-top:14px">🟦 파란 상자 + ID</h3><p>“<b>배운 걸 알아봤어요!</b>” Face: ID1은 1번으로 배운 얼굴이라는 뜻이에요.</p></div>
+        </div>
+        <div class="callout"><span class="ic">➕</span><span>화면 한가운데의 <b>노란 + 표시</b>는 조준점이에요. 가르치고 싶은 것을 + 표시 위에 맞춘 다음 학습 버튼을 눌러요.
+            이미 배운 상태에서는 + 표시가 보이지 않아요.</span></div>
+    </section>
+
+    <section class="block" id="face">
+        <h2>5. 따라 해 봐요: 내 얼굴 가르치기</h2>
+        <div class="step"><div class="step-txt"><span class="num">1</span><div><div class="t">얼굴 인식 기능 고르기</div><div class="d">기능 버튼을 돌려서 화면 맨 위에 <b>Face recognition</b>이 나오게 해요.</div></div></div><figure class="fig"><svg viewBox="0 0 360 290" width="100%" role="img" aria-label="허스키렌즈 설정 메뉴 예시" font-family="Pretendard Variable, Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif"><rect width="360" height="290" rx="22" fill="#191f28"/><rect x="20" y="25" width="320" height="240" rx="6" fill="#0d1117"/><text x="180" y="52" text-anchor="middle" font-size="15" font-weight="700" fill="#8b95a1">기능 버튼을 돌리면 바뀌어요</text><text x="180" y="92" text-anchor="middle" font-size="15" font-weight="500" fill="#6b7684">Object tracking</text><rect x="40" y="118" width="280" height="38" rx="8" fill="#3182f6"/><text x="180" y="144" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">Face recognition</text><text x="180" y="196" text-anchor="middle" font-size="15" font-weight="500" fill="#6b7684">Object recognition</text></svg></figure></div>
+        <div class="step"><div class="step-txt"><span class="num">2</span><div><div class="t">얼굴을 화면에 비추기</div><div class="d">카메라를 내 얼굴(또는 친구 얼굴) 쪽으로 향해요. 30~50cm 정도 떨어지면 좋아요. 얼굴에 <b>흰 상자</b>가 생기면 얼굴을 찾은 거예요.</div></div></div><figure class="fig"><svg viewBox="0 0 360 290" width="100%" role="img" aria-label="허스키렌즈 화면 예시" font-family="Pretendard Variable, Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif"><rect x="0" y="0" width="360" height="290" rx="22" fill="#191f28"/><rect x="20" y="25" width="320" height="240" rx="6" fill="#dfe6ee"/><rect x="20" y="25" width="320" height="240" rx="6" fill="url(#bg)"/><defs><linearGradient id="bg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c9d6e3"/><stop offset="1" stop-color="#eef2f6"/></linearGradient></defs><text x="180" y="191.5" text-anchor="middle" font-size="110">🙂</text><rect x="120" y="87" width="120" height="132" fill="none" stroke="#ffffff" stroke-width="4" rx="2"/><rect x="120" y="63" width="48.8" height="22" fill="#ffffff"/><text x="126" y="80" font-size="15" font-weight="700" fill="#191f28">Face</text><g stroke="#ffc342" stroke-width="3"><line x1="180" y1="133" x2="180" y2="157"/><line x1="168" y1="145" x2="192" y2="145"/></g><rect x="20" y="25" width="320" height="26" fill="rgba(0,0,0,.45)"/><text x="180" y="44" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">Face recognition</text></svg></figure></div>
+        <div class="step"><div class="step-txt"><span class="num">3</span><div><div class="t">+ 표시를 얼굴에 맞추기</div><div class="d">화면 가운데의 <b>노란 +</b>가 얼굴 한가운데에 오도록 카메라를 움직여요.</div></div></div><figure class="fig"><svg viewBox="0 0 360 290" width="100%" role="img" aria-label="허스키렌즈 화면 예시" font-family="Pretendard Variable, Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif"><rect x="0" y="0" width="360" height="290" rx="22" fill="#191f28"/><rect x="20" y="25" width="320" height="240" rx="6" fill="#dfe6ee"/><rect x="20" y="25" width="320" height="240" rx="6" fill="url(#bg)"/><defs><linearGradient id="bg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c9d6e3"/><stop offset="1" stop-color="#eef2f6"/></linearGradient></defs><text x="180" y="191.5" text-anchor="middle" font-size="110">🙂</text><rect x="120" y="87" width="120" height="132" fill="none" stroke="#ffffff" stroke-width="4" rx="2"/><rect x="120" y="63" width="48.8" height="22" fill="#ffffff"/><text x="126" y="80" font-size="15" font-weight="700" fill="#191f28">Face</text><g stroke="#ffc342" stroke-width="3"><line x1="180" y1="133" x2="180" y2="157"/><line x1="168" y1="145" x2="192" y2="145"/></g><rect x="20" y="25" width="320" height="26" fill="rgba(0,0,0,.45)"/><text x="180" y="44" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">Face recognition</text></svg></figure></div>
+        <div class="step"><div class="step-txt"><span class="num">4</span><div><div class="t">학습 버튼 누르기</div><div class="d"><b>학습 버튼</b>을 눌러요. 누르고 있는 동안 <b>노란 상자</b>가 보이면 배우는 중이에요. 고개를 살짝 좌우로 돌리면 더 잘 배워요.</div></div></div><figure class="fig"><svg viewBox="0 0 360 290" width="100%" role="img" aria-label="허스키렌즈 화면 예시" font-family="Pretendard Variable, Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif"><rect x="0" y="0" width="360" height="290" rx="22" fill="#191f28"/><rect x="20" y="25" width="320" height="240" rx="6" fill="#dfe6ee"/><rect x="20" y="25" width="320" height="240" rx="6" fill="url(#bg)"/><defs><linearGradient id="bg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c9d6e3"/><stop offset="1" stop-color="#eef2f6"/></linearGradient></defs><text x="180" y="191.5" text-anchor="middle" font-size="110">🙂</text><rect x="120" y="87" width="120" height="132" fill="none" stroke="#ffc342" stroke-width="4" rx="2"/><rect x="120" y="63" width="113.19999999999999" height="22" fill="#ffc342"/><text x="126" y="80" font-size="15" font-weight="700" fill="#191f28">Learning...</text><g stroke="#ffc342" stroke-width="3"><line x1="180" y1="133" x2="180" y2="157"/><line x1="168" y1="145" x2="192" y2="145"/></g><rect x="20" y="25" width="320" height="26" fill="rgba(0,0,0,.45)"/><text x="180" y="44" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">Face recognition</text><rect x="60" y="205" width="240" height="40" rx="8" fill="rgba(25,31,40,.85)"/><text x="180" y="231" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">학습 버튼을 누르고 있어요</text></svg></figure></div>
+        <div class="step"><div class="step-txt"><span class="num">5</span><div><div class="t">파란 상자 확인하기</div><div class="d">버튼에서 손을 떼면 끝! 얼굴에 <b>파란 상자</b>와 <b>Face: ID1</b>이 나오면 성공이에요.</div></div></div><figure class="fig"><svg viewBox="0 0 360 290" width="100%" role="img" aria-label="허스키렌즈 화면 예시" font-family="Pretendard Variable, Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif"><rect x="0" y="0" width="360" height="290" rx="22" fill="#191f28"/><rect x="20" y="25" width="320" height="240" rx="6" fill="#dfe6ee"/><rect x="20" y="25" width="320" height="240" rx="6" fill="url(#bg)"/><defs><linearGradient id="bg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c9d6e3"/><stop offset="1" stop-color="#eef2f6"/></linearGradient></defs><text x="180" y="191.5" text-anchor="middle" font-size="110">🙂</text><rect x="120" y="87" width="120" height="132" fill="none" stroke="#3182f6" stroke-width="4" rx="2"/><rect x="120" y="63" width="94.8" height="22" fill="#3182f6"/><text x="126" y="80" font-size="15" font-weight="700" fill="#ffffff">Face: ID1</text><rect x="20" y="25" width="320" height="26" fill="rgba(0,0,0,.45)"/><text x="180" y="44" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">Face recognition</text></svg></figure></div>
+        <div class="step"><div class="step-txt"><span class="num">6</span><div><div class="t">다른 친구 얼굴 비춰 보기</div><div class="d">배우지 않은 친구 얼굴을 비추면 <b>흰 상자</b>만 나와요. 허스키렌즈가 “누군지 모르겠어요”라고 말하는 거예요.</div></div></div><figure class="fig"><svg viewBox="0 0 360 290" width="100%" role="img" aria-label="허스키렌즈 화면 예시" font-family="Pretendard Variable, Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif"><rect x="0" y="0" width="360" height="290" rx="22" fill="#191f28"/><rect x="20" y="25" width="320" height="240" rx="6" fill="#dfe6ee"/><rect x="20" y="25" width="320" height="240" rx="6" fill="url(#bg)"/><defs><linearGradient id="bg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c9d6e3"/><stop offset="1" stop-color="#eef2f6"/></linearGradient></defs><text x="180" y="191.5" text-anchor="middle" font-size="110">😮</text><rect x="120" y="87" width="120" height="132" fill="none" stroke="#ffffff" stroke-width="4" rx="2"/><rect x="120" y="63" width="48.8" height="22" fill="#ffffff"/><text x="126" y="80" font-size="15" font-weight="700" fill="#191f28">Face</text><rect x="20" y="25" width="320" height="26" fill="rgba(0,0,0,.45)"/><text x="180" y="44" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">Face recognition</text></svg></figure></div>
+    </section>
+
+    <section class="block" id="multi">
+        <h2>6. 따라 해 봐요: 여러 명 가르치기</h2>
+        <p class="sub">처음 상태에서는 <b>한 가지(ID 1)만</b> 배울 수 있어요. 두 명 이상 가르치려면 설정에서 <b>Learn Multiple(여러 개 배우기)</b>을 켜야 해요.</p>
+        <div class="step"><div class="step-txt"><span class="num">1</span><div><div class="t">설정 화면 열기</div><div class="d">얼굴 인식(Face recognition) 화면에서 <b>기능 버튼을 2초 정도 길게</b> 눌러요. 설정 화면으로 바뀌어요.</div></div></div><figure class="fig"><svg viewBox="0 0 360 290" width="100%" role="img" aria-label="허스키렌즈 화면 예시" font-family="Pretendard Variable, Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif"><rect x="0" y="0" width="360" height="290" rx="22" fill="#191f28"/><rect x="20" y="25" width="320" height="240" rx="6" fill="#dfe6ee"/><rect x="20" y="25" width="320" height="240" rx="6" fill="url(#bg)"/><defs><linearGradient id="bg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c9d6e3"/><stop offset="1" stop-color="#eef2f6"/></linearGradient></defs><text x="180" y="191.5" text-anchor="middle" font-size="110">🙂</text><rect x="120" y="87" width="120" height="132" fill="none" stroke="#ffffff" stroke-width="4" rx="2"/><rect x="120" y="63" width="48.8" height="22" fill="#ffffff"/><text x="126" y="80" font-size="15" font-weight="700" fill="#191f28">Face</text><g stroke="#ffc342" stroke-width="3"><line x1="180" y1="133" x2="180" y2="157"/><line x1="168" y1="145" x2="192" y2="145"/></g><rect x="20" y="25" width="320" height="26" fill="rgba(0,0,0,.45)"/><text x="180" y="44" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">Face recognition</text><rect x="60" y="205" width="240" height="40" rx="8" fill="rgba(25,31,40,.85)"/><text x="180" y="231" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">기능 버튼을 2초 꾸욱!</text></svg></figure></div>
+        <div class="step"><div class="step-txt"><span class="num">2</span><div><div class="t">Learn Multiple 켜기</div><div class="d">기능 버튼을 돌려 <b>Learn Multiple</b>을 찾고 짧게 눌러요. 오른쪽으로 돌려 스위치를 켜면(파란색) 다시 짧게 눌러 확정해요.</div></div></div><figure class="fig"><svg viewBox="0 0 360 290" width="100%" role="img" aria-label="허스키렌즈 설정 메뉴 예시" font-family="Pretendard Variable, Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif"><rect width="360" height="290" rx="22" fill="#191f28"/><rect x="20" y="25" width="320" height="240" rx="6" fill="#0d1117"/><text x="180" y="52" text-anchor="middle" font-size="15" font-weight="700" fill="#8b95a1">Face recognition 설정</text><rect x="40" y="66" width="280" height="38" rx="8" fill="#3182f6"/><text x="180" y="92" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">Learn Multiple</text><rect x="120" y="124" width="120" height="22" rx="11" fill="#3182f6"/><rect x="214" y="126" width="24" height="18" rx="4" fill="#fff"/></svg></figure></div>
+        <div class="step"><div class="step-txt"><span class="num">3</span><div><div class="t">저장하고 나오기</div><div class="d">기능 버튼을 돌려 <b>Save &amp; Return</b>을 고르고 짧게 눌러요. “저장할까요?”가 나오면 <b>Yes</b>를 골라요.</div></div></div><figure class="fig"><svg viewBox="0 0 360 290" width="100%" role="img" aria-label="허스키렌즈 설정 메뉴 예시" font-family="Pretendard Variable, Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif"><rect width="360" height="290" rx="22" fill="#191f28"/><rect x="20" y="25" width="320" height="240" rx="6" fill="#0d1117"/><text x="180" y="52" text-anchor="middle" font-size="15" font-weight="700" fill="#8b95a1">설정 저장하기</text><rect x="40" y="66" width="280" height="38" rx="8" fill="#3182f6"/><text x="180" y="92" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">Save & Return</text></svg></figure></div>
+        <div class="step"><div class="step-txt"><span class="num">4</span><div><div class="t">한 명씩 차례로 가르치기</div><div class="d">첫 번째 친구 얼굴에 + 를 맞추고 학습 버튼 → <b>ID1</b>. 이어서 두 번째 친구 얼굴에 맞추고 학습 버튼 → <b>ID2</b>. 이렇게 차례로 번호가 붙어요.</div></div></div><figure class="fig"><svg viewBox="0 0 360 290" width="100%" role="img" aria-label="허스키렌즈 화면 예시" font-family="Pretendard Variable, Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif"><rect x="0" y="0" width="360" height="290" rx="22" fill="#191f28"/><rect x="20" y="25" width="320" height="240" rx="6" fill="#dfe6ee"/><rect x="20" y="25" width="320" height="240" rx="6" fill="url(#bg)"/><defs><linearGradient id="bg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c9d6e3"/><stop offset="1" stop-color="#eef2f6"/></linearGradient></defs><text x="110" y="195" text-anchor="middle" font-size="80">🙂</text><text x="250" y="195" text-anchor="middle" font-size="80">😎</text><rect x="62" y="118" width="96" height="96" fill="none" stroke="#3182f6" stroke-width="4"/><rect x="62" y="96" width="92" height="22" fill="#3182f6"/><text x="68" y="113" font-size="15" font-weight="700" fill="#fff">Face: ID1</text><rect x="202" y="118" width="96" height="96" fill="none" stroke="#03b26c" stroke-width="4"/><rect x="202" y="96" width="92" height="22" fill="#03b26c"/><text x="208" y="113" font-size="15" font-weight="700" fill="#fff">Face: ID2</text><rect x="20" y="25" width="320" height="26" fill="rgba(0,0,0,.45)"/><text x="180" y="44" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">Face recognition</text></svg><p class="cap">두 명을 배우면 각자 다른 색 상자와 번호가 나와요.</p></figure></div>
+        <div class="callout blue"><span class="ic">📌</span><span>예제 1(나를 알아보는 로봇), 예제 4(가위바위보), 예제 5(분리수거)는 여러 개를 배워야 해서 <b>Learn Multiple을 꼭 켜야 해요.</b></span></div>
+    </section>
+
+    <section class="block" id="forget">
+        <h2>7. 배운 것을 잊게 하기</h2>
+        <div class="step"><div class="step-txt"><span class="num">1</span><div><div class="t">학습 버튼 짧게 누르기</div><div class="d">이미 배운 상태에서 학습 버튼을 짧게 누르면 화면에 <b>Click again to forget</b>(한 번 더 누르면 잊어요)이 나와요.</div></div></div><figure class="fig"><svg viewBox="0 0 360 290" width="100%" role="img" aria-label="허스키렌즈 화면 예시" font-family="Pretendard Variable, Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif"><rect x="0" y="0" width="360" height="290" rx="22" fill="#191f28"/><rect x="20" y="25" width="320" height="240" rx="6" fill="#dfe6ee"/><rect x="20" y="25" width="320" height="240" rx="6" fill="url(#bg)"/><defs><linearGradient id="bg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c9d6e3"/><stop offset="1" stop-color="#eef2f6"/></linearGradient></defs><text x="180" y="191.5" text-anchor="middle" font-size="110">🙂</text><rect x="120" y="87" width="120" height="132" fill="none" stroke="#3182f6" stroke-width="4" rx="2"/><rect x="120" y="63" width="94.8" height="22" fill="#3182f6"/><text x="126" y="80" font-size="15" font-weight="700" fill="#ffffff">Face: ID1</text><rect x="20" y="25" width="320" height="26" fill="rgba(0,0,0,.45)"/><text x="180" y="44" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">Face recognition</text><rect x="60" y="205" width="240" height="40" rx="8" fill="rgba(25,31,40,.85)"/><text x="180" y="231" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">Click again to forget</text></svg></figure></div>
+        <div class="step"><div class="step-txt"><span class="num">2</span><div><div class="t">한 번 더 누르기</div><div class="d">숫자가 줄어드는 동안 <b>학습 버튼을 한 번 더</b> 누르면 배운 것을 모두 잊고, 가운데에 노란 + 가 다시 나타나요. 마음이 바뀌었다면 아무것도 누르지 말고 기다리면 돼요.</div></div></div><figure class="fig"><svg viewBox="0 0 360 290" width="100%" role="img" aria-label="허스키렌즈 화면 예시" font-family="Pretendard Variable, Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif"><rect x="0" y="0" width="360" height="290" rx="22" fill="#191f28"/><rect x="20" y="25" width="320" height="240" rx="6" fill="#dfe6ee"/><rect x="20" y="25" width="320" height="240" rx="6" fill="url(#bg)"/><defs><linearGradient id="bg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c9d6e3"/><stop offset="1" stop-color="#eef2f6"/></linearGradient></defs><text x="180" y="191.5" text-anchor="middle" font-size="110">🙂</text><rect x="120" y="87" width="120" height="132" fill="none" stroke="#ffffff" stroke-width="4" rx="2"/><rect x="120" y="63" width="48.8" height="22" fill="#ffffff"/><text x="126" y="80" font-size="15" font-weight="700" fill="#191f28">Face</text><g stroke="#ffc342" stroke-width="3"><line x1="180" y1="133" x2="180" y2="157"/><line x1="168" y1="145" x2="192" y2="145"/></g><rect x="20" y="25" width="320" height="26" fill="rgba(0,0,0,.45)"/><text x="180" y="44" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">Face recognition</text></svg></figure></div>
+        <div class="callout warn"><span class="ic">🔐</span><span><b>수업이 끝나면 꼭 잊게 해요</b> · 친구의 얼굴 정보는 소중한 <b>개인정보</b>예요. 다음 반 친구들이 쓰기 전에 배운 얼굴을 지워 주세요.</span></div>
+    </section>
+
+    <section class="block" id="funcs">
+        <h2>8. 허스키렌즈의 기능 9가지</h2>
+        <p class="sub">기능 버튼을 돌리면 아래 기능들이 차례로 나와요. 화면에는 영어로 나오니 이름을 함께 기억해요.</p>
+        <div class="list"><div class="row"><span class="tile sm bg-orange">🙂</span><div class="txt"><div class="t">얼굴 인식 <span class="meta">Face recognition</span></div>
+<div class="d">얼굴을 찾고, 배운 얼굴이 누구인지 알아봐요.</div></div><span class="badge blue">예제 1</span></div><div class="row"><span class="tile sm bg-blue">🎯</span><div class="txt"><div class="t">물체 추적 <span class="meta">Object tracking</span></div>
+<div class="d">배운 물건 하나를 계속 따라가요.</div></div></div><div class="row"><span class="tile sm bg-yellow">🐶</span><div class="txt"><div class="t">물체 인식 <span class="meta">Object recognition</span></div>
+<div class="d">사람, 강아지, 자동차 등 20가지 물체를 알아봐요.</div></div></div><div class="row"><span class="tile sm bg-grey">〰️</span><div class="txt"><div class="t">라인 추적 <span class="meta">Line tracking</span></div>
+<div class="d">바닥에 그린 선을 따라가요. 로봇 자동차에 써요.</div></div></div><div class="row"><span class="tile sm bg-red">🎨</span><div class="txt"><div class="t">색 인식 <span class="meta">Color recognition</span></div>
+<div class="d">배운 색깔 덩어리를 찾아요.</div></div><span class="badge blue">예제 2, 3</span></div><div class="row"><span class="tile sm bg-teal">🏷️</span><div class="txt"><div class="t">태그 인식 <span class="meta">Tag recognition</span></div>
+<div class="d">QR코드처럼 생긴 네모 태그를 알아봐요.</div></div></div><div class="row"><span class="tile sm bg-purple">✌️</span><div class="txt"><div class="t">물체 분류 <span class="meta">Object classification</span></div>
+<div class="d">여러 물건을 사진처럼 배워서 무엇인지 구별해요.</div></div><span class="badge blue">예제 4, 5</span></div><div class="row"><span class="tile sm bg-grey">🔳</span><div class="txt"><div class="t">QR코드 인식 <span class="meta">QR code recognition</span></div>
+<div class="d">QR코드를 알아봐요. (프로 전용)</div></div></div><div class="row"><span class="tile sm bg-green">🛒</span><div class="txt"><div class="t">바코드 인식 <span class="meta">Barcode recognition</span></div>
+<div class="d">과자 봉지의 바코드를 알아봐요. (프로 전용)</div></div><span class="badge blue">예제 6</span></div></div>
+        <div class="cards three" style="margin-top:16px">
+            <div class="card flat"><svg viewBox="0 0 360 290" width="100%" role="img" aria-label="허스키렌즈 화면 예시" font-family="Pretendard Variable, Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif"><rect x="0" y="0" width="360" height="290" rx="22" fill="#191f28"/><rect x="20" y="25" width="320" height="240" rx="6" fill="#dfe6ee"/><rect x="20" y="25" width="320" height="240" rx="6" fill="url(#bg)"/><defs><linearGradient id="bg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c9d6e3"/><stop offset="1" stop-color="#eef2f6"/></linearGradient></defs><text x="110" y="195" text-anchor="middle" font-size="80">🙂</text><text x="250" y="195" text-anchor="middle" font-size="80">😎</text><rect x="62" y="118" width="96" height="96" fill="none" stroke="#3182f6" stroke-width="4"/><rect x="62" y="96" width="92" height="22" fill="#3182f6"/><text x="68" y="113" font-size="15" font-weight="700" fill="#fff">Face: ID1</text><rect x="202" y="118" width="96" height="96" fill="none" stroke="#03b26c" stroke-width="4"/><rect x="202" y="96" width="92" height="22" fill="#03b26c"/><text x="208" y="113" font-size="15" font-weight="700" fill="#fff">Face: ID2</text><rect x="20" y="25" width="320" height="26" fill="rgba(0,0,0,.45)"/><text x="180" y="44" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">Face recognition</text></svg><h3 style="margin-top:14px">얼굴 인식</h3><p>얼굴마다 다른 ID가 붙어요.</p></div>
+            <div class="card flat"><svg viewBox="0 0 360 290" width="100%" role="img" aria-label="허스키렌즈 화면 예시" font-family="Pretendard Variable, Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif"><rect x="0" y="0" width="360" height="290" rx="22" fill="#191f28"/><rect x="20" y="25" width="320" height="240" rx="6" fill="#dfe6ee"/><rect x="20" y="25" width="320" height="240" rx="6" fill="url(#bg)"/><defs><linearGradient id="bg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c9d6e3"/><stop offset="1" stop-color="#eef2f6"/></linearGradient></defs><rect x="125" y="95" width="110" height="110" rx="10" fill="#f04452"/><rect x="120" y="91" width="120" height="122" fill="none" stroke="#3182f6" stroke-width="4" rx="2"/><rect x="120" y="67" width="104.0" height="22" fill="#3182f6"/><text x="126" y="84" font-size="15" font-weight="700" fill="#ffffff">Color: ID1</text><rect x="20" y="25" width="320" height="26" fill="rgba(0,0,0,.45)"/><text x="180" y="44" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">Color recognition</text></svg><h3 style="margin-top:14px">색 인식</h3><p>배운 색깔 덩어리에 상자가 생겨요. 색종이나 색깔 카드를 쓰면 좋아요.</p></div>
+            <div class="card flat"><svg viewBox="0 0 360 290" width="100%" role="img" aria-label="허스키렌즈 화면 예시" font-family="Pretendard Variable, Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif"><rect x="0" y="0" width="360" height="290" rx="22" fill="#191f28"/><rect x="20" y="25" width="320" height="240" rx="6" fill="#dfe6ee"/><rect x="20" y="25" width="320" height="240" rx="6" fill="url(#bg)"/><defs><linearGradient id="bg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c9d6e3"/><stop offset="1" stop-color="#eef2f6"/></linearGradient></defs><text x="180" y="191.5" text-anchor="middle" font-size="110">✊</text><rect x="60" y="65" width="240" height="190" fill="none" stroke="#3182f6" stroke-width="4" rx="2"/><rect x="60" y="41" width="39.599999999999994" height="22" fill="#3182f6"/><text x="66" y="58" font-size="15" font-weight="700" fill="#ffffff">ID2</text><rect x="20" y="25" width="320" height="26" fill="rgba(0,0,0,.45)"/><text x="180" y="44" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">Object classification</text></svg><h3 style="margin-top:14px">물체 분류</h3><p>화면 전체를 보고 “이건 ID 2(바위)야”처럼 구별해요. 큰 상자 안에 물건을 가득 채워 가르쳐요.</p></div>
+        </div>
+    </section>
+
+    <section class="block" id="tips">
+        <h2>9. 잘 가르치는 꿀팁</h2>
+        <div class="cards three">
+            <div class="card flat"><span class="tile bg-yellow">💡</span><h3>밝은 곳에서</h3><p>너무 어둡거나 창문 빛이 정면으로 들어오면 잘 못 알아봐요.</p></div>
+            <div class="card flat"><span class="tile bg-blue">🔄</span><h3>여러 각도로</h3><p>학습 버튼을 길게 누른 채로 물건을 조금씩 돌리고, 가까이·멀리 보여 줘요.</p></div>
+            <div class="card flat"><span class="tile bg-green">🧹</span><h3>깨끗한 배경</h3><p>뒤에 다른 물건이 많으면 헷갈려요. 흰 벽이나 책상 위에서 가르쳐요.</p></div>
+            <div class="card flat"><span class="tile bg-orange">📏</span><h3>알맞은 거리</h3><p>얼굴은 30~50cm, 작은 물건은 20~30cm 정도가 좋아요.</p></div>
+            <div class="card flat"><span class="tile bg-purple">✋</span><h3>흔들리지 않게</h3><p>가르칠 때는 허스키렌즈를 책상에 기대거나 두 손으로 꼭 잡아요.</p></div>
+            <div class="card flat"><span class="tile bg-red">🔁</span><h3>잘못 배웠다면</h3><p>잊게 하기로 지우고 처음부터 다시 가르치면 돼요. 몇 번이든 괜찮아요.</p></div>
+        </div>
+    </section>
+
+    <section class="block" id="quiz">
+        <h2>10. 확인 퀴즈</h2>
+        <p class="sub">질문을 눌러 생각해 보고 정답을 확인해요.</p>
+        <details class="quiz"><summary><span class="qn">Q1</span>허스키렌즈의 기능(얼굴 인식, 색 인식 등)을 바꾸려면 어떻게 해야 할까요?</summary><div class="a">기능 버튼을 왼쪽이나 오른쪽으로 돌려요.</div></details><details class="quiz"><summary><span class="qn">Q2</span>화면에 파란 상자와 “Face: ID1”이 보인다면 무슨 뜻일까요?</summary><div class="a">허스키렌즈가 배운 얼굴(ID 1)을 알아봤다는 뜻이에요. 흰 상자는 “얼굴은 찾았지만 누군지는 몰라요”라는 뜻이에요.</div></details><details class="quiz"><summary><span class="qn">Q3</span>물건을 더 잘 알아보게 하려면 어떻게 가르쳐야 할까요?</summary><div class="a">학습 버튼을 길게 누른 채로 물건을 여러 각도와 거리에서 보여 주며 가르쳐요. 다양한 데이터가 많을수록 AI가 더 정확해져요.</div></details>
+        <div class="list" style="margin-top:32px">
+            <a class="row" href="start.html"><span class="tile sm bg-blue">🔌</span><div class="txt"><div class="t">다음: 컴퓨터에 연결하기</div><div class="d">허스키렌즈를 USB로 연결하고 블록 코딩을 시작해요.</div></div><span class="chev">›</span></a>
+            <a class="row" href="examples.html"><span class="tile sm bg-purple">🤖</span><div class="txt"><div class="t">예제 해 보기</div><div class="d">나를 알아보는 로봇부터 시작해요.</div></div><span class="chev">›</span></a>
+        </div>
+    </section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/site.js?v=3"></script>
+</body>
+</html>

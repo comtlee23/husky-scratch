@@ -275,3 +275,34 @@ code {
     main { padding: 0; max-width: none; }
     .sheet { page-break-after: always; border: 0 !important; padding: 0 !important; }
 }
+
+/* ---------- 허스키렌즈 알아보기 페이지 ---------- */
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.toc a { background: var(--surface); color: var(--body); padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: .9375rem; }
+.toc a:hover { background: var(--weak-bg); color: var(--weak-fg); text-decoration: none; }
+.fig { margin: 16px 0; background: var(--surface); border-radius: var(--r-card); padding: 20px; }
+.fig svg { max-width: 640px; margin: 0 auto; }
+.fig .cap { text-align: center; color: var(--grey600); font-size: .9375rem; margin: 12px 0 0; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.two .fig { margin: 0 0 16px; }
+.card.flat svg { border-radius: 12px; }
+.step { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; padding: 24px 0; border-top: 1px solid var(--border); }
+.step:first-of-type { border-top: 0; }
+.step .fig { margin: 0; }
+.step .fig svg { max-width: 340px; }
+.step-txt { display: flex; gap: 16px; align-items: flex-start; }
+.step-txt .num { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--primary); color: #fff; font-weight: 700; display: grid; place-items: center; }
+.step-txt .t { font-size: 1.25rem; font-weight: 700; margin-bottom: 6px; }
+.step-txt .d { color: var(--body); font-size: 1.0625rem; line-height: 1.65; }
+.row .num { font-size: .9375rem; }
+.quiz { background: var(--canvas); border: 1px solid var(--border); border-radius: var(--r-card); margin-bottom: 10px; }
+.quiz summary { cursor: pointer; padding: 18px 20px; font-weight: 700; font-size: 1.0625rem; list-style: none; display: flex; gap: 12px; align-items: center; }
+.quiz summary::-webkit-details-marker { display: none; }
+.quiz summary::after { content: "정답 보기"; margin-left: auto; color: var(--weak-fg); font-size: .875rem; font-weight: 600; white-space: nowrap; }
+.quiz[open] summary::after { content: "접기"; }
+.quiz .qn { flex: none; background: var(--weak-bg); color: var(--weak-fg); border-radius: 8px; padding: 2px 8px; font-size: .875rem; }
+.quiz .a { padding: 0 20px 18px 62px; color: var(--body); line-height: 1.65; }
+@media (max-width: 860px) {
+    .two, .step { grid-template-columns: 1fr; }
+}
+.fig.small svg { max-width: 360px; }

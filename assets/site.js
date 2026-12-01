@@ -2,6 +2,7 @@
 (function () {
     const pages = [
         ['index.html', '홈', 'home'],
+        ['basics.html', '허스키렌즈 알아보기', 'basics'],
         ['start.html', '연결하기', 'start'],
         ['examples.html', '예제', 'examples'],
         ['blocks.html', '블록 사전', 'blocks'],
