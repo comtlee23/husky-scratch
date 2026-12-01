@@ -55,3 +55,11 @@ NODE_ENV=production SKIP_DIST=1 npx webpack --bail
 
 편집기(`app/`)는 TurboWarp(GPL-3.0)를 수정한 것이므로 GPL-3.0을 따릅니다. 수정 내역은 `source/`에 공개되어 있습니다.
 Scratch는 MIT 미디어랩의 상표이며 이 사이트는 Scratch 팀, TurboWarp와 관계가 없습니다.
+
+## 구글 드라이브 저장 기능
+
+- `assets/drive.js`가 편집기 메뉴에 로그인·드라이브 저장·열기 버튼을 넣습니다. (`app/editor.html`의 `</head>` 앞에서 불러옴)
+- 편집기를 다시 빌드하면 `app/editor.html`에 아래 두 줄을 다시 넣어야 합니다.
+  `<script src="https://accounts.google.com/gsi/client" async defer></script><script src="../assets/drive.js?v=1" defer></script>`
+- 권한은 `drive.file`(이 앱이 만든 파일만 접근)이며, 작품은 학생 드라이브의 "허스키 블록코딩" 폴더에 저장됩니다.
+- OAuth 클라이언트 ID는 `assets/drive.js` 맨 위 `CLIENT_ID`에 있습니다. 승인된 JavaScript 원본: `https://comtlee23.github.io`
