@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연결하기 · 허스키 블록코딩</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="start">
+<div id="site-header"></div>
+<main>
+    <h1>허스키렌즈 연결하기</h1>
+    <p class="lead">설치할 프로그램은 없어요. 허스키렌즈를 USB로 꽂고 브라우저에서 연결 버튼만 누르면 돼요.</p>
+    <div id="serial-support"></div>
+
+    <h2>준비물</h2>
+    <ul>
+        <li><b>허스키렌즈 프로</b> 1대 (일반 허스키렌즈도 같은 방식으로 동작해요)</li>
+        <li><b>USB 케이블</b>: 충전 전용이 아닌 <b>데이터 전송용</b> 케이블</li>
+        <li><b>브라우저</b>: PC용 크롬, 엣지, 웨일 (Web Serial을 지원하는 브라우저)</li>
+    </ul>
+
+    <h2>처음 한 번만: 허스키렌즈 설정</h2>
+    <ol class="steps">
+        <li>허스키렌즈 오른쪽 위의 <b>기능 버튼(다이얼)</b>을 돌려 <code>General Settings</code>(일반 설정)으로 이동해 눌러요.</li>
+        <li><code>Protocol Type</code>을 골라 <b>Serial 115200</b>으로 바꿔요.</li>
+        <li>맨 끝의 <code>Save &amp; Return</code>에서 <b>Yes</b>를 골라 저장해요.</li>
+    </ol>
+    <div class="tip">편집기의 허스키렌즈 창에 있는 <b>속도</b> 값과 허스키렌즈의 <code>Protocol Type</code> 값이 같아야 대화할 수 있어요.
+        기본값은 둘 다 <b>115200</b>으로 맞추는 걸 추천해요.</div>
+
+    <h2>수업 시간마다: 연결 순서</h2>
+    <ol class="steps">
+        <li>허스키렌즈를 USB 케이블로 컴퓨터에 꽂고, 허스키렌즈 화면이 켜질 때까지 기다려요.</li>
+        <li><a href="app/editor.html" target="_blank" rel="noopener">편집기</a>를 열어요. 화면 오른쪽 아래에 주황색 <b>허스키렌즈</b> 창이 보여요.</li>
+        <li><b>🔌 USB 연결</b>을 누르면 기기 목록 창이 떠요. <b>CP210x</b> 또는 <b>USB Serial</b>이 들어간 항목을 고르고 <b>연결</b>을 눌러요.</li>
+        <li>창의 점이 <b style="color:#2ecc71">초록색</b>으로 바뀌고 “✅ 연결됨”이 보이면 성공이에요.
+            이제 허스키렌즈가 인식한 결과가 창에 실시간으로 표시돼요.</li>
+    </ol>
+    <div class="tip">한 번 허용한 기기는 다음부터 편집기를 열면 <b>자동으로 연결</b>돼요.
+        블록 팔레트의 <b>허스키렌즈</b> 분류 맨 위에 있는 <b>🔌 허스키렌즈 USB 연결</b> 버튼으로도 연결할 수 있어요.</div>
+
+    <h2>기기 없이 연습하기: 가상 모드</h2>
+    <p>허스키렌즈 창에서 <b>🎮 가상 모드</b>를 누르면 작은 카메라 화면이 나타나요.</p>
+    <ul>
+        <li><b>ID1~ID5 버튼</b>: 누르면 그 ID의 물체가 화면에 나타나고, 다시 누르면 사라져요.</li>
+        <li><b>미학습 버튼</b>: 학습되지 않은 물체(ID 0)를 흉내 내요. “처음 보는 얼굴” 같은 상황을 시험할 때 써요.</li>
+        <li><b>상자 끌기</b>: 화면의 색 상자를 끌면 물체의 위치(X, Y 좌표)가 바뀌어요.</li>
+        <li>모든 허스키렌즈 블록이 실제 기기와 똑같이 동작해요. 집에서 과제를 하거나, 기기가 부족할 때 써 보세요.</li>
+    </ul>
+
+    <h2>문제가 생겼을 때</h2>
+    <table>
+        <tr><th>증상</th><th>확인할 것</th></tr>
+        <tr><td>기기 목록에 아무것도 안 보여요</td>
+            <td>① 데이터 전송용 케이블인지 확인해요. ② 다른 USB 포트에 꽂아 봐요.
+                ③ 윈도우 <b>장치 관리자 → 포트(COM &amp; LPT)</b>에 “Silicon Labs CP210x”가 보이는지 확인해요.
+                안 보이면 허스키렌즈용 USB 드라이버가 필요한 PC예요(정보부장/관리자에게 문의).</td></tr>
+        <tr><td>“포트를 열 수 없어요”</td>
+            <td>다른 탭이나 프로그램이 허스키렌즈를 쓰고 있어요. 편집기 탭을 하나만 남기고 닫은 뒤 다시 연결해요.</td></tr>
+        <tr><td>“⚠️ 응답이 없어요” (노란 점)</td>
+            <td>허스키렌즈의 <code>Protocol Type</code>과 창의 <b>속도</b>가 다른 경우예요. 둘을 같게 맞춘 뒤 <b>연결 끊기 → USB 연결</b>을 다시 눌러요.</td></tr>
+        <tr><td>“USB 연결을 지원하지 않아요”</td>
+            <td>크롬·엣지·웨일(PC용)로 열어 주세요. 사파리, 파이어폭스, 휴대폰 브라우저는 지원하지 않아요.</td></tr>
+        <tr><td>연결은 됐는데 블록이 반응하지 않아요</td>
+            <td>창의 인식 결과 칸에 ID가 나오는지 먼저 봐요. 안 나오면 허스키렌즈에서 해당 기능으로 <b>학습</b>이 되어 있는지 확인해요.
+                프로그램 첫 줄에 <span class="block">허스키렌즈 기능을 <span class="slot">물체 분류 ▾</span>(으)로 바꾸기</span>를 넣었는지도 확인해요.</td></tr>
+        <tr><td>작품 저장은 어떻게 해요?</td>
+            <td>로그인이 없으므로 <b>파일 → 컴퓨터에 저장하기</b>로 .sb3 파일을 내려받아요. 다음 시간에 <b>파일 → 컴퓨터에서 불러오기</b>로 이어서 해요.</td></tr>
+    </table>
+</main>
+<div id="site-footer"></div>
+<script src="assets/site.js"></script>
+</body>
+</html>

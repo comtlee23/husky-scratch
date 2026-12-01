@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>활동지 · 허스키 블록코딩</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+    .sheet { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 32px; margin-bottom: 24px; }
+    .sheet h2 { margin-top: 0; border: 0; }
+    .who { display: flex; gap: 18px; margin-bottom: 14px; font-weight: 600; }
+    .who span { border-bottom: 1px solid #999; min-width: 110px; display: inline-block; }
+    .sheet td { height: 44px; }
+    .box { border: 1px solid #ccc; border-radius: 8px; min-height: 90px; padding: 8px; margin: 6px 0 14px; color: #999; font-size: 13px; }
+    .box.tall { min-height: 150px; }
+    @media print { .sheet { border: 0; padding: 0; } }
+</style>
+</head>
+<body data-page="worksheet">
+<div id="site-header"></div>
+<main>
+    <div class="no-print">
+        <h1>학생 활동지</h1>
+        <p class="lead">아래 두 장을 그대로 인쇄해 쓰세요. 인쇄하면 메뉴와 버튼은 빠지고 활동지만 나와요.</p>
+        <p><button class="btn" onclick="window.print()">🖨️ 활동지 인쇄하기</button></p>
+    </div>
+
+    <section class="sheet">
+        <h2>활동지 1. AI 오류 사냥 기록지</h2>
+        <div class="who">학년 반 <span></span> 번호 <span></span> 이름 <span></span> 모둠 <span></span></div>
+        <p><b>사용한 기능</b>: □ 얼굴 인식 □ 색 인식 □ 물체 분류 □ 바코드 □ 기타(　　　　)</p>
+        <h3>1) AI가 틀린 순간을 찾아요</h3>
+        <table>
+            <tr><th style="width:8%">번호</th><th style="width:28%">보여 준 것</th><th style="width:22%">AI의 답(ID)</th><th>왜 틀렸을까? (조명, 각도, 거리, 배경, 데이터 부족…)</th></tr>
+            <tr><td>1</td><td></td><td></td><td></td></tr>
+            <tr><td>2</td><td></td><td></td><td></td></tr>
+            <tr><td>3</td><td></td><td></td><td></td></tr>
+        </table>
+        <h3>2) 학습 데이터 실험 (각 10번 테스트)</h3>
+        <table>
+            <tr><th style="width:24%">실험</th><th>학습 방법</th><th style="width:18%">맞은 횟수</th><th style="width:18%">정확도(%)</th></tr>
+            <tr><td>A</td><td>정면에서 한 번만 학습</td><td>/ 10</td><td></td></tr>
+            <tr><td>B</td><td>여러 각도·거리에서 학습</td><td>/ 10</td><td></td></tr>
+            <tr><td>C (자유)</td><td></td><td>/ 10</td><td></td></tr>
+        </table>
+        <h3>3) 실험에서 알게 된 점</h3>
+        <div class="box">AI의 정확도를 높이려면 학습 데이터를 어떻게 모아야 할까요?</div>
+        <h3>4) 생각 넓히기</h3>
+        <div class="box">AI가 틀렸을 때 문제가 커질 수 있는 상황(예: 출입 통제, 무인 계산)과 그때 필요한 대책을 적어 보세요.</div>
+    </section>
+
+    <section class="sheet">
+        <h2>활동지 2. 우리 모둠 AI 프로젝트 기획서</h2>
+        <div class="who">모둠 이름 <span style="min-width:200px"></span> 모둠원 <span style="min-width:300px"></span></div>
+        <h3>1) 해결하고 싶은 문제</h3>
+        <div class="box">누가, 언제, 어떤 불편을 겪나요?</div>
+        <h3>2) 사용할 허스키렌즈 기능과 학습 계획</h3>
+        <table>
+            <tr><th style="width:20%">ID</th><th>무엇을 학습시킬까?</th><th style="width:32%">인식되면 무엇이 일어날까?</th></tr>
+            <tr><td>ID 1</td><td></td><td></td></tr>
+            <tr><td>ID 2</td><td></td><td></td></tr>
+            <tr><td>ID 3</td><td></td><td></td></tr>
+        </table>
+        <h3>3) 화면 구성 (스프라이트와 무대 그리기)</h3>
+        <div class="box tall"></div>
+        <h3>4) 예상되는 오류와 대처 방법</h3>
+        <div class="box">AI가 잘못 인식하면 어떻게 할까요? (다시 확인하기, 사람에게 묻기 등)</div>
+        <h3>5) 우리 작품이 사회에 미칠 영향</h3>
+        <div class="box">좋은 점 / 조심해야 할 점 (개인정보, 공정성, 일자리 등)</div>
+    </section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/site.js"></script>
+</body>
+</html>
