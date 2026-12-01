@@ -239,7 +239,7 @@ font-size:13px;color:#191f28;z-index:9999;user-select:none;-webkit-font-smoothin
   <div class="hl-sim">
     <canvas width="320" height="240"></canvas>
     <div class="hl-ids"></div>
-    <div class="hl-tip">버튼으로 물체를 나타내거나 숨기고, 상자를 끌어 움직여 보세요. '미학습'은 학습되지 않은 물체(ID 0)예요.</div>
+    <div class="hl-tip">① 초록 깃발로 코드를 실행하고 ② ID 버튼으로 물체를 나타내거나 숨기고 ③ 상자를 끌어 움직여 보세요. '미학습'은 처음 보는 물체(ID 0)예요.</div>
   </div>
 </div>`;
             document.body.appendChild(el);
