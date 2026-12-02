@@ -111,6 +111,8 @@
             this.onStatus = onStatus;
             this.connected = false;
             this.rxBytes = 0;
+            this.rxSample = [];
+            this.lastRxAt = 0;
         }
 
         static supported () {
@@ -140,6 +142,8 @@
                         if (done) break;
                         if (value) {
                             this.rxBytes += value.length;
+                            this.lastRxAt = Date.now();
+                            if (this.rxSample.length < 400) this.rxSample.push(...value.slice(0, 400 - this.rxSample.length));
                             for (const f of this.parser.push(value)) this.onFrame(f);
                         }
                     }
@@ -211,7 +215,7 @@ font-size:13px;color:#191f28;z-index:9999;user-select:none;-webkit-font-smoothin
 #hl-panel .hl-btn:disabled{opacity:.4;cursor:default}
 #hl-panel select{flex:1;height:32px;padding:0 8px;border-radius:8px;border:0;background:#f2f4f6;color:#4e5968;font:500 12px inherit;font-family:inherit}
 #hl-panel .hl-msg{font-size:12.5px;color:#4e5968;line-height:1.5;margin-bottom:10px}
-#hl-panel .hl-result{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:#4e5968;background:#f9fafb;border-radius:10px;padding:8px 10px;max-height:84px;overflow:auto;white-space:pre}
+#hl-panel .hl-result{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:#4e5968;background:#f9fafb;border-radius:10px;padding:8px 10px;max-height:120px;overflow:auto;white-space:pre-wrap;word-break:break-all;user-select:text}
 #hl-panel .hl-sim{display:none;margin-top:10px}
 #hl-panel.hl-sim-on .hl-sim{display:block}
 #hl-panel canvas{width:100%;border-radius:10px;background:#191f28;display:block;cursor:pointer;touch-action:none}
@@ -353,6 +357,9 @@ font-size:13px;color:#191f28;z-index:9999;user-select:none;-webkit-font-smoothin
             if (ext.simulation) {
                 dot.style.background = '#a234c7';
                 status.textContent = `가상 허스키렌즈로 연습 중이에요 · ${algorithmName(ext.algorithm)}`;
+            } else if (ext.connecting) {
+                dot.style.background = '#ffc342';
+                status.textContent = ext.message;
             } else if (connected) {
                 dot.style.background = ext.lastResponseOk ? '#03b26c' : '#ffc342';
                 status.textContent = ext.lastResponseOk ?
@@ -368,7 +375,9 @@ font-size:13px;color:#191f28;z-index:9999;user-select:none;-webkit-font-smoothin
             simBtn.disabled = Boolean(connected);
 
             const res = this.el.querySelector('.hl-result');
-            if (ext.objects.length === 0) {
+            if (!connected && !ext.simulation && ext.diagText) {
+                res.textContent = ext.diagText;
+            } else if (ext.objects.length === 0) {
                 res.textContent = '아직 보이는 게 없어요';
             } else {
                 res.textContent = ext.objects.map(o => (
@@ -440,16 +449,7 @@ font-size:13px;color:#191f28;z-index:9999;user-select:none;-webkit-font-smoothin
                 else window.addEventListener('DOMContentLoaded', () => this.panel.mount());
             }
 
-            // 이전에 허용한 포트가 있으면 자동 연결
-            if (HuskyLensSerial.supported()) {
-                navigator.serial.getPorts().then(ports => {
-                    if (ports.length && !this.simulation) this.connectPort(ports[0]);
-                })
-                    .catch(() => { /* ignore */ });
-                navigator.serial.addEventListener('connect', e => {
-                    if (!this.isConnected() && !this.simulation) this.connectPort(e.target || e.port);
-                });
-            }
+            // 창을 열 때 자동으로 연결하지 않는다 (포트를 열면 허스키렌즈가 재부팅되기 때문)
         }
 
         getInfo () {
@@ -612,12 +612,19 @@ font-size:13px;color:#191f28;z-index:9999;user-select:none;-webkit-font-smoothin
                 return;
             }
             if (this.simulation) this.setSimulation(false);
+            if (this.connecting) return;
+            let port = null;
             try {
-                const port = await navigator.serial.requestPort();
-                await this.connectPort(port);
+                const ports = await navigator.serial.getPorts();
+                if (ports.length === 1) port = ports[0];
+            } catch (e) { /* ignore */ }
+            try {
+                if (!port) port = await navigator.serial.requestPort();
             } catch (e) {
                 this.setMessage('연결을 취소했거나 포트를 고르지 않았어요.');
+                return;
             }
+            await this.connectPort(port);
         }
 
         async connectPort (port) {
@@ -649,17 +656,26 @@ font-size:13px;color:#191f28;z-index:9999;user-select:none;-webkit-font-smoothin
                     console.warn('[huskylens] setSignals failed', e);
                 }
                 const started = Date.now();
-                const LIMIT = 15000;
+                const LIMIT = 25000;
+                const left = () => Math.max(0, Math.ceil((LIMIT - (Date.now() - started)) / 1000));
+                // ① 재부팅이 끝날 때까지 기다리기: 최소 3초, 그리고 1.5초 동안 아무 신호도 없을 때까지
+                while (Date.now() - started < LIMIT && this.serial === serial && serial.connected) {
+                    const quiet = Date.now() - Math.max(serial.lastRxAt, started);
+                    if (Date.now() - started > 3000 && quiet > 1500) break;
+                    this.setMessage(`허스키렌즈가 켜지는 중이에요. 화면이 다시 켜질 때까지 기다려 주세요… (${left()}초)`);
+                    await sleep(300);
+                }
+                // ② 말 걸기
                 let ok = false;
                 while (!ok && Date.now() - started < LIMIT && this.serial === serial && serial.connected) {
-                    const sec = Math.ceil((LIMIT - (Date.now() - started)) / 1000);
-                    this.setMessage(`허스키렌즈가 켜지는 중이에요. 화면이 켜질 때까지 기다려 주세요… (${sec}초)`);
+                    this.setMessage(`허스키렌즈에게 말을 거는 중이에요… (${left()}초)`);
                     ok = await this.knock();
-                    if (!ok) await sleep(500);
+                    if (!ok) await sleep(700);
                 }
                 console.info(`[huskylens] baud ${baud}: ${ok ? 'OK' : 'no answer'} after ${Date.now() - started}ms, received ${serial.rxBytes} bytes`);
                 if (ok) {
                     this.lastResponseOk = true;
+                    this.diagText = '';
                     this.message = '';
                     this.panel.update();
                     await this.sendAndWaitOk(CMD.REQUEST_ALGORITHM, int16(Number(this.algorithm)));
@@ -667,10 +683,17 @@ font-size:13px;color:#191f28;z-index:9999;user-select:none;-webkit-font-smoothin
                     return;
                 }
                 const rx = serial.rxBytes;
+                const sample = serial.rxSample.slice();
                 this.serial = null;
                 await serial.close();
+                this.lastDiag = sample;
+                const text = sample.map(b => (b >= 32 && b < 127 ? String.fromCharCode(b) : (b === 10 ? '\n' : '·'))).join('');
+                const hex = sample.slice(0, 48).map(b => b.toString(16).padStart(2, '0')).join(' ');
+                console.info('[huskylens] received sample text:', text);
+                console.info('[huskylens] received sample hex:', hex);
+                this.diagText = rx > 0 ? `받은 신호 ${rx}바이트\n${text.slice(0, 240)}\n[hex] ${hex}` : '받은 신호 없음 (0바이트)';
                 this.setMessage(rx > 0 ?
-                    `허스키렌즈가 알아들을 수 없는 신호를 보내요(${rx}바이트). 기기 설정의 Protocol Type과 아래 속도가 같은지 확인하고 다시 연결해 주세요.` :
+                    '허스키렌즈가 알아들을 수 없는 신호를 보내요. 아래 진단 정보를 캡처해서 선생님께 보여 주세요.' :
                     '허스키렌즈가 대답하지 않아요. 기기 설정의 Protocol Type과 아래 속도가 같은지 확인하고 다시 연결해 주세요.');
             } finally {
                 this.connecting = false;
