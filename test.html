@@ -218,15 +218,16 @@
             const loop = readLoop();
             for (let i = 0; i < 10; i++) {
                 await new Promise(r => setTimeout(r, 1000));
-                try { await send(0x2C, '말 걸기(knock)'); } catch (e) {}
+                try { await Promise.race([send(0x2C, '말 걸기(knock)'), new Promise((_, j) => setTimeout(() => j(new Error('write timeout')), 1500))]); } catch (e) { log('info', `보내기가 멈췄어요(${e.message}). 다음 속도로 넘어가요.`); break; }
                 if (okTotal > ok0) break;
             }
             const got = rxTotal - rx0, oks = okTotal - ok0;
             summary.push(`${baud}: 받은 신호 ${got}바이트, 대답 ${oks}번`);
             try { if (reader) await reader.cancel(); } catch (e) {}
             await Promise.race([loop, new Promise(r => setTimeout(r, 1000))]);
+            try { await Promise.race([writer.abort(), new Promise(r => setTimeout(r, 800))]); } catch (e) {}
             try { writer.releaseLock(); } catch (e) {}
-            try { await p.close(); } catch (e) {}
+            try { await Promise.race([p.close(), new Promise(r => setTimeout(r, 2000))]); } catch (e) {}
             port = null; writer = null; reader = null;
             if (oks > 0) { log('info', `🎉 속도 ${baud}에서 허스키렌즈가 대답했어요!`); break; }
             await new Promise(r => setTimeout(r, 500));
