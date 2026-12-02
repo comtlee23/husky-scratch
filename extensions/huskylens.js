@@ -118,11 +118,17 @@
         }
 
         async open (port, baudRate) {
+            // 이전 시도에서 열린 채 남아 있으면 먼저 닫는다
+            if (port.readable || port.writable) {
+                try {
+                    await port.close();
+                } catch (e) { /* ignore */ }
+            }
             await port.open({baudRate});
             this.port = port;
             this.writer = port.writable.getWriter();
             this.connected = true;
-            this.readLoop();
+            this.loopPromise = this.readLoop();
         }
 
         async readLoop () {
@@ -147,6 +153,7 @@
                 }
             }
             if (this.connected) {
+                this.loopPromise = null;
                 await this.close();
                 this.onStatus('disconnected');
             }
@@ -159,15 +166,22 @@
 
         async close () {
             this.connected = false;
+            const port = this.port;
             try {
                 if (this.reader) await this.reader.cancel();
             } catch (e) { /* ignore */ }
+            // 읽기 루프가 잠금을 풀 때까지 기다린다 (풀리기 전에 닫으면 포트가 열린 채 남음)
+            if (this.loopPromise) {
+                await Promise.race([this.loopPromise, sleep(1000)]);
+            }
             try {
                 if (this.writer) this.writer.releaseLock();
             } catch (e) { /* ignore */ }
             try {
-                if (this.port) await this.port.close();
-            } catch (e) { /* ignore */ }
+                if (port) await port.close();
+            } catch (e) {
+                console.warn('[huskylens] port close failed', e);
+            }
             this.port = null;
             this.reader = null;
             this.writer = null;
