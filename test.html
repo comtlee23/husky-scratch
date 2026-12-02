@@ -31,9 +31,16 @@
             <option value="9600">속도 9600</option>
             <option value="115200" selected>속도 115200</option>
             <option value="1000000">속도 1000000</option>
+            <option value="230400">속도 230400</option>
+            <option value="460800">속도 460800</option>
+            <option value="921600">속도 921600</option>
+            <option value="1500000">속도 1500000</option>
+            <option value="2000000">속도 2000000</option>
+            <option value="3000000">속도 3000000</option>
         </select>
         <button class="btn l" id="open">포트 열기</button>
         <button class="btn l grey" id="close" disabled>포트 닫기</button>
+        <button class="btn l weak" id="scan">🔍 모든 속도 자동 탐색 (약 2분)</button>
     </div>
     <div class="ctl">
         <label title="바꾸면 허스키렌즈가 리셋될 수 있어요"><input type="checkbox" id="dtr" checked> DTR 켜기 (건드리지 마세요)</label>
@@ -188,6 +195,45 @@
     $('auto').onchange = () => {
         clearInterval(autoTimer);
         if ($('auto').checked) autoTimer = setInterval(() => send(0x2C, '말 걸기(knock)'), 1000);
+    };
+    // 모든 속도 자동 탐색: 속도마다 포트를 열고 10초 동안 1초마다 말을 건다
+    $('scan').onclick = async () => {
+        const bauds = [9600, 115200, 1000000, 230400, 460800, 921600, 1500000, 2000000, 3000000];
+        $('scan').disabled = true; $('open').disabled = true;
+        $('auto').checked = false; clearInterval(autoTimer);
+        let p;
+        try {
+            const ports = await navigator.serial.getPorts();
+            p = ports.length === 1 ? ports[0] : await navigator.serial.requestPort();
+        } catch (e) { log('info', '포트를 고르지 않았어요.'); $('scan').disabled = false; $('open').disabled = false; return; }
+        const summary = [];
+        for (const baud of bauds) {
+            const rx0 = rxTotal, ok0 = okTotal;
+            try {
+                if (p.readable) { try { await p.close(); } catch (e) {} }
+                await p.open({baudRate: baud});
+            } catch (e) { log('info', `속도 ${baud}: 열기 실패 ${e.message}`); summary.push(`${baud}: 열기 실패`); continue; }
+            port = p; writer = p.writable.getWriter();
+            log('info', `── 속도 ${baud} 시험 중 (10초) ──`);
+            const loop = readLoop();
+            for (let i = 0; i < 10; i++) {
+                await new Promise(r => setTimeout(r, 1000));
+                try { await send(0x2C, '말 걸기(knock)'); } catch (e) {}
+                if (okTotal > ok0) break;
+            }
+            const got = rxTotal - rx0, oks = okTotal - ok0;
+            summary.push(`${baud}: 받은 신호 ${got}바이트, 대답 ${oks}번`);
+            try { if (reader) await reader.cancel(); } catch (e) {}
+            await Promise.race([loop, new Promise(r => setTimeout(r, 1000))]);
+            try { writer.releaseLock(); } catch (e) {}
+            try { await p.close(); } catch (e) {}
+            port = null; writer = null; reader = null;
+            if (oks > 0) { log('info', `🎉 속도 ${baud}에서 허스키렌즈가 대답했어요!`); break; }
+            await new Promise(r => setTimeout(r, 500));
+        }
+        log('info', '── 탐색 결과 ──');
+        summary.forEach(x => log('info', x));
+        $('scan').disabled = false; $('open').disabled = false;
     };
     stats();
 })();
