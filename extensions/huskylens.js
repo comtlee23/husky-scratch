@@ -245,13 +245,6 @@ font-size:13px;color:#191f28;z-index:9999;user-select:none;-webkit-font-smoothin
 <div class="hl-body">
   <div class="hl-msg hl-status">USB로 꽂고 연결을 눌러 주세요</div>
   <div class="hl-row">
-    <select class="hl-baud" title="허스키렌즈 설정의 Protocol Type과 같게 맞추세요">
-      <option value="9600">속도 9600</option>
-      <option value="115200" selected>속도 115200</option>
-      <option value="1000000">속도 1000000</option>
-    </select>
-  </div>
-  <div class="hl-row">
     <button class="hl-btn hl-primary hl-connect">USB 연결</button>
     <button class="hl-btn hl-simbtn">가상 모드</button>
   </div>
@@ -364,7 +357,7 @@ font-size:13px;color:#191f28;z-index:9999;user-select:none;-webkit-font-smoothin
                 dot.style.background = ext.lastResponseOk ? '#03b26c' : '#ffc342';
                 status.textContent = ext.lastResponseOk ?
                     `연결됐어요 · ${algorithmName(ext.algorithm)}` :
-                    '대답이 없어요. 기기 설정의 속도와 아래 속도를 같게 맞춰 주세요.';
+                    '대답이 없어요. 연결 끊기 후 다시 연결해 주세요.';
             } else {
                 dot.style.background = '#b0b8c1';
                 status.textContent = ext.message || 'USB로 꽂고 연결을 눌러 주세요';
@@ -589,8 +582,8 @@ font-size:13px;color:#191f28;z-index:9999;user-select:none;-webkit-font-smoothin
         }
 
         baudRate () {
-            const sel = this.panel.el && this.panel.el.querySelector('.hl-baud');
-            return sel ? Number(sel.value) : 115200;
+            // 허스키렌즈 프로 USB 직접 연결은 Mind+와 같은 3,000,000 bps를 쓴다
+            return 3000000;
         }
 
         setMessage (msg) {
@@ -650,23 +643,21 @@ font-size:13px;color:#191f28;z-index:9999;user-select:none;-webkit-font-smoothin
                 }
                 this.serial = serial;
                 this.lastResponseOk = false;
-                // DTR/RTS 신호선은 허스키렌즈의 리셋에 연결되어 있어서 건드리지 않는다
-                const started = Date.now();
-                const LIMIT = 25000;
-                const left = () => Math.max(0, Math.ceil((LIMIT - (Date.now() - started)) / 1000));
-                // ① 재부팅이 끝날 때까지 기다리기: 최소 3초, 그리고 1.5초 동안 아무 신호도 없을 때까지
-                while (Date.now() - started < LIMIT && this.serial === serial && serial.connected) {
-                    const quiet = Date.now() - Math.max(serial.lastRxAt, started);
-                    if (Date.now() - started > 3000 && quiet > 1500) break;
-                    this.setMessage(`허스키렌즈가 켜지는 중이에요. 화면이 다시 켜질 때까지 기다려 주세요… (${left()}초)`);
-                    await sleep(300);
+                // Mind+(HUSKYLENS EDU)와 같은 순서: 0.3초 뒤 DTR·RTS를 한 번만 끄고, 0.2초마다 말을 건다
+                await sleep(300);
+                try {
+                    await port.setSignals({dataTerminalReady: false, requestToSend: false});
+                } catch (e) {
+                    console.warn('[huskylens] setSignals failed', e);
                 }
-                // ② 말 걸기
+                const started = Date.now();
+                const LIMIT = 20000;
                 let ok = false;
                 while (!ok && Date.now() - started < LIMIT && this.serial === serial && serial.connected) {
-                    this.setMessage(`허스키렌즈에게 말을 거는 중이에요… (${left()}초)`);
-                    ok = await this.knock();
-                    if (!ok) await sleep(700);
+                    const sec = Math.max(0, Math.ceil((LIMIT - (Date.now() - started)) / 1000));
+                    this.setMessage(`허스키렌즈를 부르는 중이에요… (${sec}초)`);
+                    ok = await this.knock(300);
+                    if (!ok) await sleep(200);
                 }
                 console.info(`[huskylens] baud ${baud}: ${ok ? 'OK' : 'no answer'} after ${Date.now() - started}ms, received ${serial.rxBytes} bytes`);
                 if (ok) {
@@ -689,8 +680,8 @@ font-size:13px;color:#191f28;z-index:9999;user-select:none;-webkit-font-smoothin
                 console.info('[huskylens] received sample hex:', hex);
                 this.diagText = rx > 0 ? `받은 신호 ${rx}바이트\n${text.slice(0, 240)}\n[hex] ${hex}` : '받은 신호 없음 (0바이트)';
                 this.setMessage(rx > 0 ?
-                    '허스키렌즈가 알아들을 수 없는 신호를 보내요. 아래 진단 정보를 캡처해서 선생님께 보여 주세요.' :
-                    '허스키렌즈가 대답하지 않아요. 기기 설정의 Protocol Type과 아래 속도가 같은지 확인하고 다시 연결해 주세요.');
+                    '허스키렌즈가 알아들을 수 없는 신호를 보내요. 케이블을 뺐다 꽂고 다시 연결해 주세요. 계속되면 아래 진단 정보를 선생님께 보여 주세요.' :
+                    '허스키렌즈가 대답하지 않아요. 케이블을 뺐다 꽂고, Mind+ 같은 다른 프로그램을 모두 닫은 뒤 다시 연결해 주세요.');
             } finally {
                 this.connecting = false;
             }
@@ -760,8 +751,8 @@ font-size:13px;color:#191f28;z-index:9999;user-select:none;-webkit-font-smoothin
             }));
         }
 
-        knock () {
-            return this.transact(CMD.REQUEST_KNOCK, [], f => f.cmd === CMD.RETURN_OK, 800);
+        knock (timeout = 800) {
+            return this.transact(CMD.REQUEST_KNOCK, [], f => f.cmd === CMD.RETURN_OK, timeout);
         }
 
         sendAndWaitOk (cmd, data) {
