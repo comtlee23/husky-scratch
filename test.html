@@ -36,11 +36,11 @@
         <button class="btn l grey" id="close" disabled>포트 닫기</button>
     </div>
     <div class="ctl">
-        <label><input type="checkbox" id="dtr" checked> DTR 켜기</label>
-        <label><input type="checkbox" id="rts" checked> RTS 켜기</label>
+        <label title="바꾸면 허스키렌즈가 리셋될 수 있어요"><input type="checkbox" id="dtr" checked> DTR 켜기 (건드리지 마세요)</label>
+        <label title="바꾸면 허스키렌즈가 리셋될 수 있어요"><input type="checkbox" id="rts" checked> RTS 켜기 (건드리지 마세요)</label>
         <button class="btn l weak" id="knock" disabled>말 걸기 (knock)</button>
         <button class="btn l weak" id="req" disabled>결과 요청</button>
-        <label><input type="checkbox" id="auto"> 1초마다 말 걸기</label>
+        <label><input type="checkbox" id="auto" checked> 1초마다 말 걸기</label>
     </div>
 
     <div class="stat">
@@ -165,6 +165,7 @@
             log('info', `포트를 열었어요 (속도 ${baud}). 허스키렌즈 화면이 다시 켜질 때까지 기다려 주세요.`);
             $('open').disabled = true; $('close').disabled = false; $('knock').disabled = false; $('req').disabled = false;
             readLoop();
+            if ($('auto').checked) { clearInterval(autoTimer); autoTimer = setInterval(() => send(0x2C, '말 걸기(knock)'), 1000); }
         } catch (e) {
             log('info', `포트 열기 실패: ${e.message}`);
             port = null;

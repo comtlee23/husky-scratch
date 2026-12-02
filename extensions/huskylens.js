@@ -650,11 +650,7 @@ font-size:13px;color:#191f28;z-index:9999;user-select:none;-webkit-font-smoothin
                 }
                 this.serial = serial;
                 this.lastResponseOk = false;
-                try {
-                    await port.setSignals({dataTerminalReady: false, requestToSend: false});
-                } catch (e) {
-                    console.warn('[huskylens] setSignals failed', e);
-                }
+                // DTR/RTS 신호선은 허스키렌즈의 리셋에 연결되어 있어서 건드리지 않는다
                 const started = Date.now();
                 const LIMIT = 25000;
                 const left = () => Math.max(0, Math.ceil((LIMIT - (Date.now() - started)) / 1000));
