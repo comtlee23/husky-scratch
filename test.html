@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>허스키렌즈 연결 진단 · 허스키 블록코딩</title>
+<link rel="stylesheet" href="assets/style.css?v=3">
+<style>
+    .ctl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
+    .ctl select { height: 48px; border-radius: 14px; border: 0; background: var(--surface); padding: 0 14px; font: 600 1rem var(--font); color: var(--body); }
+    .ctl label { display: inline-flex; gap: 8px; align-items: center; background: var(--surface); padding: 0 16px; height: 48px; border-radius: 14px; font-weight: 600; color: var(--body); cursor: pointer; }
+    .ctl input[type=checkbox] { width: 18px; height: 18px; }
+    #log { background: #191f28; color: #e5e8eb; font: 12px/1.6 ui-monospace, Menlo, Consolas, monospace; border-radius: 16px; padding: 16px; height: 340px; overflow: auto; white-space: pre-wrap; word-break: break-all; }
+    #log .tx { color: #90c2ff; } #log .rx { color: #76e4b8; } #log .info { color: #ffc342; } #log .ok { color: #fff; background: #03b26c; padding: 0 4px; border-radius: 4px; }
+    .stat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+    .stat .card { padding: 16px; } .stat .v { font-size: 1.5rem; font-weight: 700; }
+</style>
+</head>
+<body data-page="">
+<div id="site-header"></div>
+<main>
+    <div class="page-head">
+        <p class="eyebrow">선생님용 · 연결 진단</p>
+        <h1>허스키렌즈 연결 진단</h1>
+        <p class="lead">속도와 신호선을 바꿔 가며 허스키렌즈가 대답하는 조합을 찾아요. 신호선은 포트를 다시 열지 않고 바꿀 수 있어서 재부팅이 생기지 않아요.</p>
+        <div id="serial-support"></div>
+    </div>
+
+    <div class="ctl">
+        <select id="baud">
+            <option value="9600">속도 9600</option>
+            <option value="115200" selected>속도 115200</option>
+            <option value="1000000">속도 1000000</option>
+        </select>
+        <button class="btn l" id="open">포트 열기</button>
+        <button class="btn l grey" id="close" disabled>포트 닫기</button>
+    </div>
+    <div class="ctl">
+        <label><input type="checkbox" id="dtr" checked> DTR 켜기</label>
+        <label><input type="checkbox" id="rts" checked> RTS 켜기</label>
+        <button class="btn l weak" id="knock" disabled>말 걸기 (knock)</button>
+        <button class="btn l weak" id="req" disabled>결과 요청</button>
+        <label><input type="checkbox" id="auto"> 1초마다 말 걸기</label>
+    </div>
+
+    <div class="stat">
+        <div class="card flat"><div class="meta">받은 신호</div><div class="v" id="rx">0바이트</div></div>
+        <div class="card flat"><div class="meta">보낸 신호</div><div class="v" id="tx">0번</div></div>
+        <div class="card flat"><div class="meta">대답(OK)</div><div class="v" id="okc">0번</div></div>
+    </div>
+    <div id="log"></div>
+
+    <section class="block">
+        <h2>실험 순서</h2>
+        <div class="list">
+            <div class="row"><span class="num">1</span><div class="txt"><div class="t">기기와 속도 맞추기</div>
+                <div class="d">허스키렌즈 <code>Protocol Type</code>과 위 속도를 같게 맞춰요. 먼저 <b>Serial 9600 / 속도 9600</b>으로 해 보세요.</div></div></div>
+            <div class="row"><span class="num">2</span><div class="txt"><div class="t">포트 열기 → 화면이 다시 켜질 때까지 기다리기</div>
+                <div class="d">포트를 열면 허스키렌즈가 한 번 재부팅될 수 있어요. 화면이 다시 켜지면 다음으로 가요.</div></div></div>
+            <div class="row"><span class="num">3</span><div class="txt"><div class="t">신호선 4가지 조합마다 말 걸기</div>
+                <div class="d">DTR·RTS 체크를 (켜기·켜기) → (끄기·끄기) → (켜기·끄기) → (끄기·켜기)로 바꿀 때마다 <b>말 걸기</b>를 눌러요. 초록색 <b>OK</b>가 나오는 조합을 찾으면 돼요.</div></div></div>
+            <div class="row"><span class="num">4</span><div class="txt"><div class="t">안 되면 속도 바꾸기</div>
+                <div class="d">포트 닫기 → 기기 설정과 위 속도를 115200으로 바꿔서 다시 해 봐요.</div></div></div>
+            <div class="row"><span class="num">5</span><div class="txt"><div class="t">결과 알려 주기</div>
+                <div class="d">검은 기록 창을 캡처해서 보내 주세요. 어느 조합에서 대답했는지(또는 끝까지 0바이트인지)가 보여요.</div></div></div>
+        </div>
+    </section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/site.js?v=3"></script>
+<script>
+(() => {
+    const $ = id => document.getElementById(id);
+    const logEl = $('log');
+    let port = null, reader = null, writer = null, rxTotal = 0, txTotal = 0, okTotal = 0, buf = [], autoTimer = null;
+    const hex = a => Array.from(a).map(b => b.toString(16).padStart(2, '0')).join(' ');
+    const text = a => Array.from(a).map(b => b >= 32 && b < 127 ? String.fromCharCode(b) : '·').join('');
+    const t = () => new Date().toTimeString().slice(0, 8);
+    function log (cls, msg) {
+        const d = document.createElement('div');
+        d.className = cls;
+        d.textContent = `[${t()}] ${msg}`;
+        logEl.appendChild(d);
+        logEl.scrollTop = logEl.scrollHeight;
+    }
+    function frame (cmd, data = []) {
+        const b = [0x55, 0xAA, 0x11, data.length, cmd, ...data];
+        b.push(b.reduce((a, c) => a + c, 0) & 255);
+        return new Uint8Array(b);
+    }
+    function stats () {
+        $('rx').textContent = `${rxTotal}바이트`;
+        $('tx').textContent = `${txTotal}번`;
+        $('okc').textContent = `${okTotal}번`;
+    }
+    function parse () {
+        for (;;) {
+            let i = 0;
+            while (i < buf.length - 1 && !(buf[i] === 0x55 && buf[i + 1] === 0xAA)) i++;
+            if (i >= buf.length - 1) { buf = buf.slice(-1); return; }
+            buf = buf.slice(i);
+            if (buf.length < 6) return;
+            const len = buf[3], total = 6 + len;
+            if (buf.length < total) return;
+            const f = buf.slice(0, total);
+            const ok = (f.slice(0, -1).reduce((a, c) => a + c, 0) & 255) === f[total - 1];
+            buf = buf.slice(total);
+            if (ok) {
+                const names = {0x2E: 'OK', 0x29: 'INFO', 0x2A: 'BLOCK', 0x2B: 'ARROW'};
+                const n = names[f[4]] || `0x${f[4].toString(16)}`;
+                if (f[4] === 0x2E) okTotal++;
+                const d = document.createElement('div');
+                d.innerHTML = `<span class="ok">허스키렌즈 프레임: ${n}</span> ${hex(f)}`;
+                logEl.appendChild(d);
+                logEl.scrollTop = logEl.scrollHeight;
+                stats();
+            }
+        }
+    }
+    async function readLoop () {
+        while (port && port.readable) {
+            reader = port.readable.getReader();
+            try {
+                for (;;) {
+                    const {value, done} = await reader.read();
+                    if (done) break;
+                    rxTotal += value.length;
+                    log('rx', `받음 ${value.length}B  ${hex(value.slice(0, 32))}${value.length > 32 ? ' …' : ''}  |${text(value.slice(0, 48))}|`);
+                    buf.push(...value);
+                    parse();
+                    stats();
+                }
+            } catch (e) {
+                log('info', `읽기 중단: ${e.message}`);
+                break;
+            } finally {
+                try { reader.releaseLock(); } catch (e) {}
+            }
+        }
+    }
+    async function applySignals () {
+        if (!port) return;
+        const s = {dataTerminalReady: $('dtr').checked, requestToSend: $('rts').checked};
+        try {
+            await port.setSignals(s);
+            log('info', `신호선 설정: DTR ${s.dataTerminalReady ? '켜짐' : '꺼짐'}, RTS ${s.requestToSend ? '켜짐' : '꺼짐'}`);
+        } catch (e) { log('info', `신호선 설정 실패: ${e.message}`); }
+    }
+    async function send (cmd, label) {
+        if (!writer) return;
+        const f = frame(cmd);
+        await writer.write(f);
+        txTotal++;
+        stats();
+        log('tx', `보냄 ${label}: ${hex(f)}`);
+    }
+    $('open').onclick = async () => {
+        try {
+            const ports = await navigator.serial.getPorts();
+            port = ports.length === 1 ? ports[0] : await navigator.serial.requestPort();
+            if (port.readable) { try { await port.close(); } catch (e) {} }
+            const baud = Number($('baud').value);
+            await port.open({baudRate: baud});
+            writer = port.writable.getWriter();
+            log('info', `포트를 열었어요 (속도 ${baud}). 허스키렌즈 화면이 다시 켜질 때까지 기다려 주세요.`);
+            $('open').disabled = true; $('close').disabled = false; $('knock').disabled = false; $('req').disabled = false;
+            readLoop();
+        } catch (e) {
+            log('info', `포트 열기 실패: ${e.message}`);
+            port = null;
+        }
+    };
+    $('close').onclick = async () => {
+        $('auto').checked = false; clearInterval(autoTimer);
+        try { if (reader) await reader.cancel(); } catch (e) {}
+        await new Promise(r => setTimeout(r, 200));
+        try { if (writer) writer.releaseLock(); } catch (e) {}
+        try { if (port) await port.close(); } catch (e) { log('info', `닫기 실패: ${e.message}`); }
+        port = null; writer = null; reader = null;
+        $('open').disabled = false; $('close').disabled = true; $('knock').disabled = true; $('req').disabled = true;
+        log('info', '포트를 닫았어요.');
+    };
+    $('dtr').onchange = applySignals;
+    $('rts').onchange = applySignals;
+    $('knock').onclick = () => send(0x2C, '말 걸기(knock)');
+    $('req').onclick = () => send(0x20, '결과 요청');
+    $('auto').onchange = () => {
+        clearInterval(autoTimer);
+        if ($('auto').checked) autoTimer = setInterval(() => send(0x2C, '말 걸기(knock)'), 1000);
+    };
+    stats();
+})();
+</script>
+</body>
+</html>
