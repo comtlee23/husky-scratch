@@ -110,6 +110,7 @@
             this.onFrame = onFrame;
             this.onStatus = onStatus;
             this.connected = false;
+            this.rxBytes = 0;
         }
 
         static supported () {
@@ -132,6 +133,7 @@
                         const {value, done} = await this.reader.read();
                         if (done) break;
                         if (value) {
+                            this.rxBytes += value.length;
                             for (const f of this.parser.push(value)) this.onFrame(f);
                         }
                     }
@@ -605,30 +607,65 @@ font-size:13px;color:#191f28;z-index:9999;user-select:none;-webkit-font-smoothin
         }
 
         async connectPort (port) {
-            if (this.isConnectedRaw()) return;
-            const serial = new HuskyLensSerial(f => this.handleFrame(f), status => {
-                if (status === 'disconnected') {
-                    this.objects = [];
-                    this.lastResponseOk = false;
-                    this.setMessage('연결이 끊어졌어요. 케이블을 확인하고 다시 연결하세요.');
-                }
-            });
+            if (this.isConnectedRaw() || this.connecting) return;
+            this.connecting = true;
             try {
-                await serial.open(port, this.baudRate());
-            } catch (e) {
-                this.setMessage('포트를 열 수 없어요. 다른 탭이나 프로그램이 허스키렌즈를 쓰고 있지 않은지 확인하세요.');
-                return;
+                const first = this.baudRate();
+                const bauds = [first].concat([115200, 9600, 1000000].filter(b => b !== first));
+                let lastRx = 0;
+                for (const baud of bauds) {
+                    this.setMessage(`속도 ${baud}(으)로 허스키렌즈를 부르는 중이에요…`);
+                    const serial = new HuskyLensSerial(f => this.handleFrame(f), status => {
+                        if (status === 'disconnected' && this.serial === serial) {
+                            this.serial = null;
+                            this.objects = [];
+                            this.lastResponseOk = false;
+                            this.setMessage('연결이 끊어졌어요. 케이블을 확인하고 다시 연결하세요.');
+                        }
+                    });
+                    try {
+                        await serial.open(port, baud);
+                    } catch (e) {
+                        console.warn('[huskylens] open failed', e);
+                        this.setMessage('포트를 열 수 없어요. 다른 탭이나 프로그램이 허스키렌즈를 쓰고 있지 않은지 확인하세요.');
+                        return;
+                    }
+                    this.serial = serial;
+                    this.lastResponseOk = false;
+                    // USB 칩의 리셋 신호(DTR/RTS)를 꺼서 허스키렌즈가 리셋 상태에 머물지 않게 한다
+                    try {
+                        await port.setSignals({dataTerminalReady: false, requestToSend: false});
+                    } catch (e) {
+                        console.warn('[huskylens] setSignals failed', e);
+                    }
+                    await sleep(1500);
+                    let ok = false;
+                    for (let i = 0; i < 3 && !ok; i++) {
+                        ok = await this.knock();
+                        if (!ok) await sleep(300);
+                    }
+                    console.info(`[huskylens] baud ${baud}: ${ok ? 'OK' : 'no answer'}, received ${serial.rxBytes} bytes`);
+                    if (ok) {
+                        const sel = this.panel.el && this.panel.el.querySelector('.hl-baud');
+                        if (sel) sel.value = String(baud);
+                        this.lastResponseOk = true;
+                        this.message = '';
+                        this.panel.update();
+                        await this.sendAndWaitOk(CMD.REQUEST_ALGORITHM, int16(Number(this.algorithm)));
+                        this.pollLoop(serial);
+                        return;
+                    }
+                    lastRx = Math.max(lastRx, serial.rxBytes);
+                    this.serial = null;
+                    await serial.close();
+                    await sleep(200);
+                }
+                this.setMessage(lastRx > 0 ?
+                    `허스키렌즈가 알아들을 수 없는 신호를 보내요(${lastRx}바이트). 기기 설정에서 Protocol Type을 Serial 115200으로 바꾸고 다시 연결해 주세요.` :
+                    '허스키렌즈가 대답하지 않아요. 기기 설정에서 Protocol Type을 Serial 115200으로 바꾸고, 케이블을 뺐다 꽂은 뒤 다시 연결해 주세요.');
+            } finally {
+                this.connecting = false;
             }
-            this.serial = serial;
-            this.lastResponseOk = false;
-            this.panel.update();
-            const ok = await this.knock();
-            this.lastResponseOk = ok;
-            this.panel.update();
-            if (ok) {
-                await this.sendAndWaitOk(CMD.REQUEST_ALGORITHM, int16(Number(this.algorithm)));
-            }
-            this.pollLoop(serial);
         }
 
         async disconnect () {
